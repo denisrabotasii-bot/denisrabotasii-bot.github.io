@@ -30,7 +30,6 @@
   h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
   .sub{color:var(--muted);max-width:640px;margin-bottom:32px}
 
-  /* Header */
   header{
     position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
@@ -50,7 +49,6 @@
   }
   .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer}
 
-  /* Hero */
   .hero{
     background:radial-gradient(1200px 500px at 80% -10%,rgba(20,184,166,.18),transparent),
                radial-gradient(900px 400px at 0% 0%,rgba(14,165,233,.16),transparent);
@@ -81,7 +79,6 @@
   .quick-list{display:grid;gap:10px;margin-top:14px}
   .quick-list div{display:flex;justify-content:space-between;font-size:14px;padding:10px 12px;background:var(--bg);border-radius:12px}
 
-  /* Cards */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -93,7 +90,6 @@
   .card p{font-size:14px;color:var(--muted)}
   .card .price{margin-top:12px;font-weight:700;color:var(--blue-dark)}
 
-  /* Price table */
   .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
   .price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .price-card.pop{border:2px solid var(--blue);position:relative}
@@ -105,13 +101,11 @@
   .price-row:last-child{border-bottom:none}
   .price-row b{color:var(--blue-dark)}
 
-  /* Includes */
   .inc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
   .inc{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--line)}
   .inc ul{list-style:none;margin-top:10px;display:grid;gap:8px;font-size:14px;color:#334155}
   .inc li::before{content:"✓ ";color:var(--teal);font-weight:700}
 
-  /* Steps */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
   .step{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--line)}
   .step .num{
@@ -119,7 +113,6 @@
     color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px;
   }
 
-  /* Before/After + reviews */
   .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
   .ba{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .ba .ph{height:160px;background:linear-gradient(135deg,#e0f2fe,#ccfbf1);display:grid;place-items:center;color:var(--blue-dark);font-weight:600}
@@ -130,7 +123,6 @@
   .review .src{font-size:12px;color:var(--muted);margin-bottom:10px}
   .review p{font-size:14px;color:#334155}
 
-  /* FAQ */
   details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
   summary{cursor:pointer;font-weight:600;list-style:none}
   summary::-webkit-details-marker{display:none}
@@ -138,7 +130,6 @@
   details[open] summary::after{content:"–"}
   details p{margin-top:10px;font-size:14px;color:var(--muted)}
 
-  /* CTA / form */
   .cta{
     background:linear-gradient(135deg,#0ea5e9,#14b8a6);color:#fff;border-radius:28px;
     padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
@@ -152,14 +143,12 @@
   .form button{margin-top:4px}
   .note{font-size:12px;opacity:.85}
 
-  /* Footer */
   footer{background:#0f172a;color:#cbd5e1;padding:48px 0 28px;margin-top:40px}
   .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-bottom:28px}
   footer h4{color:#fff;margin-bottom:10px;font-size:16px}
   footer p,footer a{font-size:14px;color:#94a3b8}
   .foot-bottom{border-top:1px solid #1e293b;padding-top:18px;font-size:13px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-  /* Chat widget */
   .chat-btn{
     position:fixed;right:22px;bottom:22px;z-index:100;width:60px;height:60px;border-radius:50%;
     background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border:none;cursor:pointer;
@@ -214,7 +203,6 @@
 
 <main id="top">
 
-  <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -240,7 +228,6 @@
     </div>
   </section>
 
-  <!-- SERVICES -->
   <section id="services">
     <div class="wrap">
       <h2>Наши клининговые услуги</h2>
@@ -259,7 +246,6 @@
     </div>
   </section>
 
-  <!-- PRICES -->
   <section id="prices" style="background:#fff">
     <div class="wrap">
       <h2>Прозрачные цены на клининг</h2>
@@ -309,7 +295,6 @@
     </div>
   </section>
 
-  <!-- INCLUDES -->
   <section>
     <div class="wrap">
       <h2>Что входит в уборку</h2>
@@ -323,7 +308,6 @@
     </div>
   </section>
 
-  <!-- STEPS -->
   <section style="background:#fff">
     <div class="wrap">
       <h2>Как мы работаем</h2>
@@ -336,7 +320,6 @@
     </div>
   </section>
 
-  <!-- WORKS -->
   <section id="works">
     <div class="wrap">
       <h2>До и После уборки</h2>
@@ -350,7 +333,6 @@
     </div>
   </section>
 
-  <!-- REVIEWS -->
   <section style="background:#fff">
     <div class="wrap">
       <h2>Отзывы о клининге</h2>
@@ -364,7 +346,6 @@
     </div>
   </section>
 
-  <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
       <h2>Частые вопросы</h2>
@@ -380,10 +361,14 @@
     </div>
   </section>
 
-  <!-- CTA + FORM -->
   <section>
     <div class="wrap">
       <div class="cta">
         <div>
           <h2>Перезвоним и проконсультируем бесплатно</h2>
-          <p>Менеджер перезвонит через 5–15 минут, рассчитает точную стоимость и подберёт удобное время. Работаем без выходных, выезд по Барнаулу и при
+          <p>Менеджер перезвонит через 5–15 минут, рассчитает точную стоимость и подберёт удобное время. Работаем без выходных, выезд по Барнаулу и пригороду.</p>
+        </div>
+        <form class="form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.');">
+          <input type="text" placeholder="Ваше имя" required>
+          <input type="tel" placeholder="Телефон" required>
+         
