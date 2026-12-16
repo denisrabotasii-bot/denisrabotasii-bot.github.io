@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клининг на совесть — уборка и химчистка в Барнауле</title>
+<meta name="description" content="Клининг на совесть: уборка квартир, коттеджей, предприятий, химчистка, уборка после ремонта. Барнаул и пригород. Ежедневно 08:00–22:00.">
+<style>
+  :root{
+    --blue:#0ea5e9;
+    --blue-dark:#0369a1;
+    --teal:#14b8a6;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --line:#e2e8f0;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  h1,h2,h3{line-height:1.2}
+  h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:32px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--blue),var(--teal));
+    display:grid;place-items:center;color:#fff;font-size:18px;
+  }
+  .nav-links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+  .nav-links a:hover{color:var(--blue-dark)}
+  .nav-cta{
+    background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
+    padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;
+  }
+  .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer}
+
+  /* Hero */
+  .hero{
+    background:radial-gradient(1200px 500px at 80% -10%,rgba(20,184,166,.18),transparent),
+               radial-gradient(900px 400px at 0% 0%,rgba(14,165,233,.16),transparent);
+    padding:72px 0 64px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .badge{
+    display:inline-block;background:#e0f2fe;color:var(--blue-dark);
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:16px;
+  }
+  .hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:16px}
+  .hero h1 span{background:linear-gradient(135deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:18px;margin-bottom:26px;max-width:520px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;
+    font-weight:600;font-size:16px;border:none;cursor:pointer;transition:.2s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 10px 24px rgba(14,165,233,.28)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .hero-card{
+    background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);
+    box-shadow:0 24px 60px rgba(15,23,42,.08);
+  }
+  .hero-card h3{font-size:18px;margin-bottom:6px}
+  .hero-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .quick-list{display:grid;gap:10px;margin-top:14px}
+  .quick-list div{display:flex;justify-content:space-between;font-size:14px;padding:10px 12px;background:var(--bg);border-radius:12px}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:.2s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.08)}
+  .card .ico{font-size:26px;margin-bottom:10px}
+  .card h3{font-size:17px;margin-bottom:6px}
+  .card p{font-size:14px;color:var(--muted)}
+  .card .price{margin-top:12px;font-weight:700;color:var(--blue-dark)}
+
+  /* Price table */
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .price-card.pop{border:2px solid var(--blue);position:relative}
+  .pop-tag{
+    position:absolute;top:-12px;left:24px;background:var(--blue);color:#fff;
+    font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;
+  }
+  .price-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .price-row:last-child{border-bottom:none}
+  .price-row b{color:var(--blue-dark)}
+
+  /* Includes */
+  .inc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .inc{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--line)}
+  .inc ul{list-style:none;margin-top:10px;display:grid;gap:8px;font-size:14px;color:#334155}
+  .inc li::before{content:"✓ ";color:var(--teal);font-weight:700}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .step{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--line)}
+  .step .num{
+    width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--teal));
+    color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px;
+  }
+
+  /* Before/After + reviews */
+  .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .ba{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .ba .ph{height:160px;background:linear-gradient(135deg,#e0f2fe,#ccfbf1);display:grid;place-items:center;color:var(--blue-dark);font-weight:600}
+  .ba .cap{padding:14px 16px;font-size:14px;color:var(--muted)}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .review{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--line)}
+  .review .who{font-weight:700;margin-bottom:2px}
+  .review .src{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .review p{font-size:14px;color:#334155}
+
+  /* FAQ */
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--blue);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;font-size:14px;color:var(--muted)}
+
+  /* CTA / form */
+  .cta{
+    background:linear-gradient(135deg,#0ea5e9,#14b8a6);color:#fff;border-radius:28px;
+    padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
+  }
+  .cta h2{color:#fff}
+  .cta p{opacity:.92;margin-bottom:0}
+  .form{display:grid;gap:12px}
+  .form input,.form select{
+    width:100%;padding:14px 16px;border-radius:12px;border:none;font-size:15px;outline:none;
+  }
+  .form button{margin-top:4px}
+  .note{font-size:12px;opacity:.85}
+
+  /* Footer */
+  footer{background:#0f172a;color:#cbd5e1;padding:48px 0 28px;margin-top:40px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-bottom:28px}
+  footer h4{color:#fff;margin-bottom:10px;font-size:16px}
+  footer p,footer a{font-size:14px;color:#94a3b8}
+  .foot-bottom{border-top:1px solid #1e293b;padding-top:18px;font-size:13px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* Chat widget */
+  .chat-btn{
+    position:fixed;right:22px;bottom:22px;z-index:100;width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border:none;cursor:pointer;
+    font-size:26px;box-shadow:0 12px 30px rgba(14,165,233,.4);
+  }
+  .chat-box{
+    position:fixed;right:22px;bottom:94px;z-index:100;width:330px;max-width:calc(100vw - 32px);
+    background:#fff;border-radius:20px;border:1px solid var(--line);
+    box-shadow:0 24px 60px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;
+  }
+  .chat-box.open{display:flex}
+  .chat-head{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;padding:14px 16px;font-weight:700;font-size:15px}
+  .chat-head small{display:block;font-weight:400;opacity:.9;font-size:12px}
+  .chat-log{height:260px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
+  .msg{max-width:80%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4}
+  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.user{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  .chat-input input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none}
+  .chat-input button{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0 14px;cursor:pointer;font-weight:600}
+
+  @media(max-width:860px){
+    .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-links.show{
+      display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;
+      background:#fff;padding:18px 20px;border-bottom:1px solid var(--line);gap:14px;
+    }
+    .burger{display:block}
+    .cta{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">✦</span> Клининг на совесть
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#works">Работы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="nav-cta" href="tel:+79520018010">8 952 001-80-10</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">Барнаул и пригород • Ежедневно 08:00–22:00</span>
+        <h1>Чистота, которой <span>можно доверять</span></h1>
+        <p>Уборка квартир, коттеджей и предприятий, химчистка мебели, уборка после ремонта. Приезжаем со своей химией и техникой, фиксируем цену до начала работ.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openChat()">💬 Написать ИИ-менеджеру</button>
+          <a class="btn btn-ghost" href="tel:+79520018010">📞 Позвонить</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Быстрый расчёт</h3>
+        <p>Ориентировочные цены — точную стоимость назовём после уточнения деталей.</p>
+        <div class="quick-list">
+          <div><span>Стандартная уборка</span><b>от 5 000 ₽</b></div>
+          <div><span>Генеральная уборка</span><b>от 8 000 ₽</b></div>
+          <div><span>Уборка после ремонта</span><b>от 6 000 ₽</b></div>
+          <div><span>Химчистка мебели</span><b>от 3 000 ₽</b></div>
+        </div>
+        <p style="margin-top:14px;font-size:13px">Минимальная сумма заказа — 3 500 ₽</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <h2>Наши клининговые услуги</h2>
+      <p class="sub">Поддерживающая и генеральная уборка, химчистка, уборка после ремонта и переезда.</p>
+      <div class="cards">
+        <div class="card"><div class="ico">🧹</div><h3>Стандартная уборка</h3><p>Поддерживающая уборка квартиры или дома.</p><div class="price">от 4 000 ₽</div></div>
+        <div class="card"><div class="ico">✨</div><h3>Генеральная уборка</h3><p>Глубокая уборка квартиры или дома.</p><div class="price">от 6 000 ₽</div></div>
+        <div class="card"><div class="ico">🍳</div><h3>Уборка кухни</h3><p>Полы, плита, раковина, фасады и рабочие зоны.</p><div class="price">от 5 000 ₽</div></div>
+        <div class="card"><div class="ico">🛁</div><h3>Уборка ванной</h3><p>Сантехника, плитка, зеркала и полы.</p><div class="price">от 5 000 ₽</div></div>
+        <div class="card"><div class="ico">🪟</div><h3>Мытьё окон</h3><p>Окна, рамы и подоконники с двух сторон.</p><div class="price">от 700 ₽</div></div>
+        <div class="card"><div class="ico">📦</div><h3>Уборка после переезда</h3><p>Подготовим жильё к заселению или сдаче.</p><div class="price">от 6 000 ₽</div></div>
+        <div class="card"><div class="ico">🏢</div><h3>Уборка предприятий</h3><p>Офисы, салоны, коммерческие помещения.</p><div class="price">по запросу</div></div>
+        <div class="card"><div class="ico">🛋️</div><h3>Химчистка мебели</h3><p>Диваны, кресла, матрасы, ковры.</p><div class="price">от 3 000 ₽</div></div>
+        <div class="card"><div class="ico">🏗️</div><h3>Уборка после ремонта</h3><p>Удаление строительной пыли и следов ремонта.</p><div class="price">от 6 000 ₽</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices" style="background:#fff">
+    <div class="wrap">
+      <h2>Прозрачные цены на клининг</h2>
+      <p class="sub">Цена зависит от площади и объёма работ. Стоимость фиксируем до начала уборки.</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Стандартная уборка</h3>
+          <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Поддерживающая уборка комнат, кухни, санузла и коридора.</p>
+          <div class="price-row"><span>до 30 м²</span><b>5 000 ₽</b></div>
+          <div class="price-row"><span>31–50 м²</span><b>7 000 ₽</b></div>
+          <div class="price-row"><span>51–70 м²</span><b>9 000 ₽</b></div>
+          <div class="price-row"><span>71–100 м²</span><b>11 000 ₽</b></div>
+          <div class="price-row"><span>100+ м²</span><b>от 13 000 ₽</b></div>
+        </div>
+        <div class="price-card pop">
+          <span class="pop-tag">ПОПУЛЯРНО</span>
+          <h3>Генеральная уборка</h3>
+          <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка после арендаторов, долгого проживания, праздников.</p>
+          <div class="price-row"><span>до 30 м²</span><b>8 000 ₽</b></div>
+          <div class="price-row"><span>31–50 м²</span><b>11 000 ₽</b></div>
+          <div class="price-row"><span>51–70 м²</span><b>14 000 ₽</b></div>
+          <div class="price-row"><span>71–100 м²</span><b>17 000 ₽</b></div>
+          <div class="price-row"><span>100+ м²</span><b>от 19 000 ₽</b></div>
+        </div>
+      </div>
+
+      <h3 style="margin:36px 0 14px">Дополнительные услуги</h3>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-row"><span>Мытьё окна (1 створка)</span><b>750 ₽</b></div>
+          <div class="price-row"><span>Мытьё холодильника</span><b>1 500 ₽</b></div>
+          <div class="price-row"><span>Мытьё духовки</span><b>1 000 ₽</b></div>
+          <div class="price-row"><span>Мытьё микроволновки</span><b>500 ₽</b></div>
+          <div class="price-row"><span>Мытьё вытяжки</span><b>от 500 ₽</b></div>
+          <div class="price-row"><span>Мытьё плиты</span><b>1 000 ₽</b></div>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span>Мытьё кух. шкафов</span><b>от 1 000 ₽</b></div>
+          <div class="price-row"><span>Мытьё потолка</span><b>от 1 000 ₽</b></div>
+          <div class="price-row"><span>Стремянка</span><b>500 ₽</b></div>
+          <div class="price-row"><span>Химчистка мебели</span><b>от 3 000 ₽</b></div>
+          <div class="price-row"><span>Строительный пылесос</span><b>1 000 ₽</b></div>
+          <div class="price-row"><span>Парогенератор</span><b>1 000 ₽</b></div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:14px">* Минимальная сумма заказа: 3 500 ₽</p>
+    </div>
+  </section>
+
+  <!-- INCLUDES -->
+  <section>
+    <div class="wrap">
+      <h2>Что входит в уборку</h2>
+      <p class="sub">Стандартный состав работ. Дополнительные услуги оплачиваются отдельно.</p>
+      <div class="inc-grid">
+        <div class="inc"><h3>Комнаты</h3><ul><li>Влажная уборка полов</li><li>Протирка пыли</li><li>Протирка зеркал</li><li>Вынос мусора</li><li>Уборка ковров пылесосом</li></ul></div>
+        <div class="inc"><h3>Кухня</h3><ul><li>Мытьё полов</li><li>Мытьё плиты снаружи</li><li>Протирка столешниц</li><li>Мытьё раковины</li><li>Протирка техники снаружи</li></ul></div>
+        <div class="inc"><h3>Санузел</h3><ul><li>Мытьё сантехники</li><li>Мытьё раковины и ванны</li><li>Мытьё унитаза</li><li>Протирка зеркал</li><li>Мытьё полов</li></ul></div>
+      </div>
+      <p style="font-size:14px;color:var(--muted);margin-top:16px">Не входит в стандартную уборку: мытьё окон, мытьё холодильника/духовки/микроволновки внутри, мытьё люстр, глубокая чистка плитки — оплачиваются отдельно.</p>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section style="background:#fff">
+    <div class="wrap">
+      <h2>Как мы работаем</h2>
+      <p class="sub">Три простых шага от заявки до результата.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Оставляете заявку</h3><p style="color:var(--muted);font-size:14px">Через форму на сайте, в Telegram, MAX или по телефону.</p></div>
+        <div class="step"><div class="num">2</div><h3>Уточняем детали</h3><p style="color:var(--muted);font-size:14px">Менеджер перезвонит в течение 5–15 минут и озвучит цену.</p></div>
+        <div class="step"><div class="num">3</div><h3>Приезжаем и убираем</h3><p style="color:var(--muted);font-size:14px">Делаем фотоотчёт, оплата после работы.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <h2>До и После уборки</h2>
+      <p class="sub">Реальные примеры нашей работы. Фото можно заменить на ваши собственные.</p>
+      <div class="ba-grid">
+        <div class="ba"><div class="ph">Фото «До»</div><div class="cap">Кухня после ремонта — удаление строительной пыли</div></div>
+        <div class="ba"><div class="ph">Фото «После»</div><div class="cap">Кухня после уборки — чистые поверхности и полы</div></div>
+        <div class="ba"><div class="ph">Фото «До»</div><div class="cap">Диван до химчистки</div></div>
+        <div class="ba"><div class="ph">Фото «После»</div><div class="cap">Диван после химчистки</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section style="background:#fff">
+    <div class="wrap">
+      <h2>Отзывы о клининге</h2>
+      <p class="sub">Оценка бесплатно • Ответ 5–15 минут • Работаем аккуратно • Фиксированная цена</p>
+      <div class="reviews">
+        <div class="review"><div class="who">Елена Смирнова</div><div class="src">2ГИС</div><p>Заказывала генеральную уборку перед выпиской из роддома. Квартира сияет! Очень вежливые девушки, всё отмыли, даже духовку. Рекомендую!</p></div>
+        <div class="review"><div class="who">Алексей Петров</div><div class="src">Яндекс Карты</div><p>Отлично справились с послестроительной уборкой. Было очень много пыли, сейчас воздух чистый. Цену назвали сразу, без сюрпризов.</p></div>
+        <div class="review"><div class="who">Мария Волкова</div><div class="src">Avito</div><p>Регулярно заказываю поддерживающую уборку. Экономлю кучу времени. Нравится, что используют свои средства и технику.</p></div>
+        <div class="review"><div class="who">Дмитрий К.</div><div class="src">2ГИС</div><p>Отмыли окна на 5+, теперь столько света в квартире! Приехали вовремя, работали быстро и аккуратно. Буду обращаться ещё.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <p class="sub">Коротко о стоимости, сроках и оплате.</p>
+      <details open><summary>Сколько стоит уборка?</summary><p>Стандартная уборка от 5 000 ₽, генеральная — от 8 000 ₽. Точная цена зависит от площади и типа уборки. Минимальная сумма заказа — 3 500 ₽.</p></details>
+      <details><summary>Что входит в генеральную уборку?</summary><p>Влажная уборка всех поверхностей, мытьё полов, удаление жира на кухне, дезинфекция санузлов, мытьё плитки от пола до потолка, обеспыливание всех поверхностей.</p></details>
+      <details><summary>Как быстро вы отвечаете?</summary><p>Оценка стоимости и ответ менеджера — в течение 5–15 минут в рабочее время. Возможен срочный выезд в день обращения. Работаем ежедневно с 08:00 до 22:00.</p></details>
+      <details><summary>Нужно ли покупать химию и инвентарь?</summary><p>Нет, сотрудники приезжают со своей химией и инвентарём. Дополнительно оплачивается только доставка строительного пылесоса, стремянки, парогенератора.</p></details>
+      <details><summary>Работаете с ИП и ООО?</summary><p>Да. Предоставляем чеки, договор, акт и закрывающие документы.</p></details>
+      <details><summary>Как происходит оплата?</summary><p>После выполнения работы: наличными, QR-кодом или безналом по счёту. Предоплата не требуется, стоимость фиксируем заранее.</p></details>
+      <details><summary>Можно ли убираться с домашними животными?</summary><p>Да, используем гипоаллергенные средства, безопасные для животных.</p></details>
+      <details><summary>Какие районы обслуживаете?</summary><p>Барнаул, Новоалтайск, пригород: Фирсово, Южный, Власиха, Гоньба, Сибирская Долина.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA + FORM -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Перезвоним и проконсультируем бесплатно</h2>
+          <p>Менеджер перезвонит через 5–15 минут, рассчитает точную стоимость и подберёт удобное время. Работаем без выходных, выезд по Барнаулу и при
