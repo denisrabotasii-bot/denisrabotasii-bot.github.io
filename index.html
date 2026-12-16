@@ -220,6 +220,17 @@
     flex:1;text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;
   }
 
+  .lead-success{
+    background:#ffffff;
+    color:#0f172a;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:14px;
+    line-height:1.5;
+    margin-top:6px;
+  }
+  .lead-success a{color:#0369a1;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
   @media(max-width:980px){
     .nav-links{display:none}
     .nav-links.show{
@@ -231,16 +242,6 @@
     .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
     .cta{padding:28px}
   }
-  .lead-success{
-  background:#ffffff;
-  color:#0f172a;
-  border-radius:14px;
-  padding:14px 16px;
-  font-size:14px;
-  line-height:1.5;
-  margin-top:6px;
-}
-.lead-success a{color:#0369a1;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -285,7 +286,7 @@
         </div>
         <div class="hero-social">
           <span>⭐ <b>277 отзывов</b> на</span>
-          <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Авито</a>
+          <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE6IjE2IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Авито</a>
           <span>и</span>
           <a href="https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125?m=83.73401%2C53.361556%2F19.18%2Fp%2F9.95%2Fr%2F-33.81" target="_blank" rel="noopener" onclick="trackEvent('click_2gis')">2ГИС</a>
         </div>
@@ -452,24 +453,24 @@
           <h2>Перезвоним и проконсультируем бесплатно</h2>
           <p>Менеджер перезвонит через 5–15 минут, рассчитает точную стоимость и подберёт удобное время. Работаем без выходных, выезд по Барнаулу и пригороду.</p>
         </div>
-     <form class="form" id="leadForm" novalidate>
-  <input type="text" id="leadName" placeholder="Ваше имя" required>
-  <input type="tel" id="leadPhone" placeholder="Телефон" required>
-  <select id="leadService">
-    <option>Стандартная уборка</option>
-    <option>Генеральная уборка</option>
-    <option>Уборка после ремонта</option>
-    <option>Химчистка мебели</option>
-    <option>Уборка предприятий</option>
-  </select>
-  <button class="btn btn-primary" type="submit">Оставить заявку</button>
-  <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
-  <div id="leadSuccess" class="lead-success" hidden>
-    <b>Спасибо! Заявка отправлена.</b><br>
-    Мы свяжемся с вами в течение 5–15 минут в рабочее время.<br>
-    Если не дозвонились — напишите нам в <a href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">MAX</a> или позвоните: <a href="tel:+79520018010">8 952 001-80-10</a>.
-  </div>
-</form>
+        <form class="form" id="leadForm" novalidate>
+          <input type="text" id="leadName" placeholder="Ваше имя" required>
+          <input type="tel" id="leadPhone" placeholder="Телефон" required>
+          <select id="leadService">
+            <option>Стандартная уборка</option>
+            <option>Генеральная уборка</option>
+            <option>Уборка после ремонта</option>
+            <option>Химчистка мебели</option>
+            <option>Уборка предприятий</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Оставить заявку</button>
+          <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
+          <div id="leadSuccess" class="lead-success" hidden>
+            <b>Спасибо! Заявка отправлена.</b><br>
+            Мы свяжемся с вами в течение 5–15 минут в рабочее время.<br>
+            Если не дозвонились — напишите нам в <a href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">MAX</a> или позвоните: <a href="tel:+79520018010">8 952 001-80-10</a>.
+          </div>
+        </form>
       </div>
 
       <div class="msgr-strip">
@@ -535,11 +536,10 @@
 </div>
 
 <script>
-  // ====== WEBHOOK ЧАТА (MAX / n8n) ======
+  // ====== WEBHOOK ЧАТА (ИИ-агент) ======
   const N8N_WEBHOOK = "https://avtomatizator22.ru/webhook/site-chat";
 
-  // ====== WEBHOOK АНАЛИТИКИ (n8n → Google Sheets) ======
-  // Позже создадите в n8n webhook /site-events и вставите URL сюда.
+  // ====== WEBHOOK АНАЛИТИКИ ======
   const N8N_EVENTS_WEBHOOK = "https://avtomatizator22.ru/webhook/site-events";
 
   function toggleChat(){
@@ -610,9 +610,8 @@
   }
 
   function trackEvent(eventName){
-    // Всегда пишем в консоль — удобно проверять
     console.log('[analytics]', eventName);
-    if(!N8N_EVENTS_WEBHOOK) return; // если webhook ещё не настроен — молча выходим
+    if(!N8N_EVENTS_WEBHOOK) return;
 
     const utm = getUtm();
     const payload = {
@@ -624,14 +623,13 @@
       user_agent: navigator.userAgent,
       ...utm
     };
-    // sendBeacon не блокирует переход по ссылке
-   fetch(N8N_EVENTS_WEBHOOK, {
-  method: 'POST',
-  credentials: 'omit',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(payload),
-  keepalive: true
-}).catch(() => {});
+    fetch(N8N_EVENTS_WEBHOOK, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(() => {});
   }
 
   // Событие просмотра страницы
@@ -640,38 +638,39 @@
   // Мобильное меню
   document.getElementById('burger').addEventListener('click', () => {
     document.getElementById('navLinks').classList.toggle('show');
-    document.getElementById('leadForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-const leadForm = document.getElementById('leadForm');
-leadForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const name = document.getElementById('leadName').value.trim();
-  const phone = document.getElementById('leadPhone').value.trim();
-  const service = document.getElementById('leadService').value;
-  if(!name || !phone){
-    alert('Пожалуйста, укажите имя и телефон.');
-    return;
-  }
-  const payload = {
-    name, phone, service,
-    source: 'website_form',
-    chat_id: getChatId()
-  };
-  trackEvent('form_submit');
-  try{
-    const res = await fetch('https://avtomatizator22.ru/webhook/site-form', {
-      method: 'POST',
-      credentials: 'omit',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(payload)
-    });
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    leadForm.reset();
-    document.getElementById('leadSuccess').hidden = false;
-  }catch(err){
-    alert('Не удалось отправить заявку. Позвоните нам: 8 952 001-80-10.');
-  }
-});
+  });
+
+  // ====== ФОРМА ЗАЯВКИ ======
+  const leadForm = document.getElementById('leadForm');
+  leadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('leadName').value.trim();
+    const phone = document.getElementById('leadPhone').value.trim();
+    const service = document.getElementById('leadService').value;
+    if(!name || !phone){
+      alert('Пожалуйста, укажите имя и телефон.');
+      return;
+    }
+    const payload = {
+      name, phone, service,
+      source: 'website_form',
+      chat_id: getChatId()
+    };
+    trackEvent('form_submit');
+    try{
+      const res = await fetch('https://avtomatizator22.ru/webhook/site-form', {
+        method: 'POST',
+        credentials: 'omit',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      leadForm.reset();
+      document.getElementById('leadSuccess').hidden = false;
+    }catch(err){
+      alert('Не удалось отправить заявку. Позвоните нам: 8 952 001-80-10.');
+    }
+  });
 </script>
 
 </body>
