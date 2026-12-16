@@ -442,19 +442,19 @@
           <h2>Перезвоним и проконсультируем бесплатно</h2>
           <p>Менеджер перезвонит через 5–15 минут, рассчитает точную стоимость и подберёт удобное время. Работаем без выходных, выезд по Барнаулу и пригороду.</p>
         </div>
-        <form class="form" onsubmit="event.preventDefault(); trackEvent('form_submit'); alert('Спасибо! Мы свяжемся с вами в ближайшее время.');">
-          <input type="text" placeholder="Ваше имя" required>
-          <input type="tel" placeholder="Телефон" required>
-          <select>
-            <option>Стандартная уборка</option>
-            <option>Генеральная уборка</option>
-            <option>Уборка после ремонта</option>
-            <option>Химчистка мебели</option>
-            <option>Уборка предприятий</option>
-          </select>
-          <button class="btn btn-primary" type="submit">Оставить заявку</button>
-          <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
-        </form>
+       <form class="form" id="leadForm">
+  <input type="text" id="leadName" placeholder="Ваше имя" required>
+  <input type="tel" id="leadPhone" placeholder="Телефон" required>
+  <select id="leadService">
+    <option>Стандартная уборка</option>
+    <option>Генеральная уборка</option>
+    <option>Уборка после ремонта</option>
+    <option>Химчистка мебели</option>
+    <option>Уборка предприятий</option>
+  </select>
+  <button class="btn btn-primary" type="submit">Оставить заявку</button>
+  <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
+</form>
       </div>
 
       <div class="msgr-strip">
@@ -625,6 +625,29 @@
   // Мобильное меню
   document.getElementById('burger').addEventListener('click', () => {
     document.getElementById('navLinks').classList.toggle('show');
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    name: document.getElementById('leadName').value,
+    phone: document.getElementById('leadPhone').value,
+    service: document.getElementById('leadService').value,
+    source: 'website_form',
+    chat_id: getChatId()
+  };
+  trackEvent('form_submit');
+  try {
+    const res = await fetch('https://avtomatizator22.ru/webhook/site-form', {
+      method: 'POST',
+      credentials: 'omit',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+    e.target.reset();
+  } catch(err) {
+    alert('Ошибка отправки. Позвоните нам: 8 952 001-80-10.');
+  }
   });
 </script>
 
