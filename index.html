@@ -610,12 +610,13 @@
       ...utm
     };
     // sendBeacon не блокирует переход по ссылке
-    try{
-      navigator.sendBeacon(N8N_EVENTS_WEBHOOK, new Blob([JSON.stringify(payload)], {type:'application/json'}));
-    }catch(e){
-      // fallback
-      fetch(N8N_EVENTS_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload), keepalive:true}).catch(()=>{});
-    }
+   fetch(N8N_EVENTS_WEBHOOK, {
+  method: 'POST',
+  credentials: 'omit',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(payload),
+  keepalive: true
+}).catch(() => {});
   }
 
   // Событие просмотра страницы
