@@ -231,6 +231,16 @@
     .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
     .cta{padding:28px}
   }
+  .lead-success{
+  background:#ffffff;
+  color:#0f172a;
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:14px;
+  line-height:1.5;
+  margin-top:6px;
+}
+.lead-success a{color:#0369a1;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -442,7 +452,7 @@
           <h2>Перезвоним и проконсультируем бесплатно</h2>
           <p>Менеджер перезвонит через 5–15 минут, рассчитает точную стоимость и подберёт удобное время. Работаем без выходных, выезд по Барнаулу и пригороду.</p>
         </div>
-       <form class="form" id="leadForm">
+     <form class="form" id="leadForm" novalidate>
   <input type="text" id="leadName" placeholder="Ваше имя" required>
   <input type="tel" id="leadPhone" placeholder="Телефон" required>
   <select id="leadService">
@@ -454,6 +464,11 @@
   </select>
   <button class="btn btn-primary" type="submit">Оставить заявку</button>
   <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
+  <div id="leadSuccess" class="lead-success" hidden>
+    <b>Спасибо! Заявка отправлена.</b><br>
+    Мы свяжемся с вами в течение 5–15 минут в рабочее время.<br>
+    Если не дозвонились — напишите нам в <a href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">MAX</a> или позвоните: <a href="tel:+79520018010">8 952 001-80-10</a>.
+  </div>
 </form>
       </div>
 
@@ -627,28 +642,36 @@
     document.getElementById('navLinks').classList.toggle('show');
     document.getElementById('leadForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+const leadForm = document.getElementById('leadForm');
+leadForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('leadName').value.trim();
+  const phone = document.getElementById('leadPhone').value.trim();
+  const service = document.getElementById('leadService').value;
+  if(!name || !phone){
+    alert('Пожалуйста, укажите имя и телефон.');
+    return;
+  }
   const payload = {
-    name: document.getElementById('leadName').value,
-    phone: document.getElementById('leadPhone').value,
-    service: document.getElementById('leadService').value,
+    name, phone, service,
     source: 'website_form',
     chat_id: getChatId()
   };
   trackEvent('form_submit');
-  try {
+  try{
     const res = await fetch('https://avtomatizator22.ru/webhook/site-form', {
       method: 'POST',
       credentials: 'omit',
-      headers: {'Content-Type': 'application/json'},
+      headers: {'Content-Type':'application/json'},
       body: JSON.stringify(payload)
     });
     if(!res.ok) throw new Error('HTTP ' + res.status);
-    alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
-    e.target.reset();
-  } catch(err) {
-    alert('Ошибка отправки. Позвоните нам: 8 952 001-80-10.');
+    leadForm.reset();
+    document.getElementById('leadSuccess').hidden = false;
+  }catch(err){
+    alert('Не удалось отправить заявку. Позвоните нам: 8 952 001-80-10.');
   }
-  });
+});
 </script>
 
 </body>
