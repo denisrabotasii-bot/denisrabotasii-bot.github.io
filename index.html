@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Клининг на совесть — уборка и химчистка в Барнауле</title>
-<meta name="description" content="Клининг на совесть: уборка квартир, коттеджей, предприятий, химчистка, уборка после ремонта. Барнаул и пригород. Ежедневно 08:00–22:00.">
+<meta name="description" content="Клининг на совесть: уборка квартир, коттеджей, предприятий, химчистка, уборка после ремонта. Барнаул и пригород. Ежедневно 08:00–22:00. 277 отзывов на Авито и 2ГИС.">
 <style>
   :root{
     --blue:#0ea5e9;
@@ -47,7 +47,7 @@
   .nav-messengers{display:flex;gap:8px}
   .msgr-btn{
     width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-    font-size:17px;font-weight:700;color:#fff;transition:.2s;
+    font-size:13px;font-weight:800;color:#fff;transition:.2s;
   }
   .msgr-btn:hover{transform:translateY(-2px)}
   .msgr-tg{background:#229ED9}
@@ -81,6 +81,13 @@
   .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
   .btn-tg{background:#229ED9;color:#fff}
   .btn-max{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff}
+  .hero-social{
+    display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:14px;color:var(--muted);
+  }
+  .hero-social b{color:var(--ink)}
+  .hero-social a{color:var(--blue-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .hero-card{
     background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);
     box-shadow:0 24px 60px rgba(15,23,42,.08);
@@ -133,6 +140,13 @@
   .review .who{font-weight:700;margin-bottom:2px}
   .review .src{font-size:12px;color:var(--muted);margin-bottom:10px}
   .review p{font-size:14px;color:#334155}
+  .reviews-note{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;font-size:14px;color:var(--muted);margin-bottom:18px;
+  }
+  .reviews-note b{color:var(--ink)}
+  .reviews-note a{color:var(--blue-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
   details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
   summary{cursor:pointer;font-weight:600;list-style:none}
@@ -169,11 +183,14 @@
   .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-bottom:28px}
   footer h4{color:#fff;margin-bottom:10px;font-size:16px}
   footer p,footer a{font-size:14px;color:#94a3b8}
-  .foot-msgr{display:flex;gap:10px;margin-top:10px}
+  .foot-msgr{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
   .foot-msgr a{
     display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
     color:#fff;font-size:14px;font-weight:600;
   }
+  .foot-links{display:grid;gap:6px;margin-top:8px}
+  .foot-links a{text-decoration:underline;text-underline-offset:3px}
+  .foot-links a:hover{color:#fff}
   .foot-bottom{border-top:1px solid #1e293b;padding-top:18px;font-size:13px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   .chat-btn{
@@ -227,15 +244,16 @@
       <a href="#services">Услуги</a>
       <a href="#prices">Цены</a>
       <a href="#works">Работы</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="nav-right">
       <div class="nav-messengers">
-        <a class="msgr-btn msgr-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" title="Telegram-бот">✈</a>
-        <a class="msgr-btn msgr-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" title="MAX-бот">M</a>
+        <a class="msgr-btn msgr-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" title="Telegram-бот">TG</a>
+        <a class="msgr-btn msgr-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" title="MAX-бот">MAX</a>
       </div>
-      <a class="nav-cta" href="tel:+79520018010">8 952 001-80-10</a>
+      <a class="nav-cta" href="tel:+79520018010" onclick="trackEvent('click_phone')">8 952 001-80-10</a>
       <button class="burger" id="burger" aria-label="Меню">☰</button>
     </div>
   </div>
@@ -251,9 +269,15 @@
         <p>Уборка квартир, коттеджей и предприятий, химчистка мебели, уборка после ремонта. Приезжаем со своей химией и техникой, фиксируем цену до начала работ.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="openChat()">💬 Написать менеджеру</button>
-          <a class="btn btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Telegram</a>
-          <a class="btn btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M MAX</a>
-          <a class="btn btn-ghost" href="tel:+79520018010">📞 Позвонить</a>
+          <a class="btn btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" onclick="trackEvent('click_telegram')">Telegram</a>
+          <a class="btn btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" onclick="trackEvent('click_max')">MAX</a>
+          <a class="btn btn-ghost" href="tel:+79520018010" onclick="trackEvent('click_phone')">📞 Позвонить</a>
+        </div>
+        <div class="hero-social">
+          <span>⭐ <b>277 отзывов</b> на</span>
+          <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Авито</a>
+          <span>и</span>
+          <a href="https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125?m=83.73401%2C53.361556%2F19.18%2Fp%2F9.95%2Fr%2F-33.81" target="_blank" rel="noopener" onclick="trackEvent('click_2gis')">2ГИС</a>
         </div>
       </div>
       <div class="hero-card">
@@ -375,10 +399,18 @@
     </div>
   </section>
 
-  <section style="background:#fff">
+  <section id="reviews" style="background:#fff">
     <div class="wrap">
       <h2>Отзывы о клининге</h2>
       <p class="sub">Оценка бесплатно • Ответ 5–15 минут • Работаем аккуратно • Фиксированная цена</p>
+
+      <div class="reviews-note">
+        <span>⭐ Нам доверяют: <b>277 отзывов</b> на Авито и 2ГИС.</span>
+        <span>Читать все отзывы:</span>
+        <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE6IjE2IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Авито</a>
+        <a href="https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125?m=83.73401%2C53.361556%2F19.18%2Fp%2F9.95%2Fr%2F-33.81" target="_blank" rel="noopener" onclick="trackEvent('click_2gis')">2ГИС</a>
+      </div>
+
       <div class="reviews">
         <div class="review"><div class="who">Елена Смирнова</div><div class="src">2ГИС</div><p>Заказывала генеральную уборку перед выпиской из роддома. Квартира сияет! Очень вежливые девушки, всё отмыли, даже духовку. Рекомендую!</p></div>
         <div class="review"><div class="who">Алексей Петров</div><div class="src">Яндекс Карты</div><p>Отлично справились с послестроительной уборкой. Было очень много пыли, сейчас воздух чистый. Цену назвали сразу, без сюрпризов.</p></div>
@@ -410,7 +442,7 @@
           <h2>Перезвоним и проконсультируем бесплатно</h2>
           <p>Менеджер перезвонит через 5–15 минут, рассчитает точную стоимость и подберёт удобное время. Работаем без выходных, выезд по Барнаулу и пригороду.</p>
         </div>
-        <form class="form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.');">
+        <form class="form" onsubmit="event.preventDefault(); trackEvent('form_submit'); alert('Спасибо! Мы свяжемся с вами в ближайшее время.');">
           <input type="text" placeholder="Ваше имя" required>
           <input type="tel" placeholder="Телефон" required>
           <select>
@@ -426,8 +458,8 @@
       </div>
 
       <div class="msgr-strip">
-        <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
-        <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M Написать в MAX</a>
+        <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" onclick="trackEvent('click_telegram')">Telegram</a>
+        <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" onclick="trackEvent('click_max')">MAX</a>
       </div>
     </div>
   </section>
@@ -441,19 +473,23 @@
         <h4>Клининг на совесть</h4>
         <p>Уборка квартир, коттеджей и предприятий, химчистка мебели, уборка после ремонта. Барнаул и пригород.</p>
         <div class="foot-msgr">
-          <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Telegram</a>
-          <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M MAX</a>
+          <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" onclick="trackEvent('click_telegram')">Telegram</a>
+          <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" onclick="trackEvent('click_max')">MAX</a>
         </div>
       </div>
       <div>
         <h4>Контакты</h4>
-        <p><a href="tel:+79520018010">8 952 001-80-10</a></p>
+        <p><a href="tel:+79520018010" onclick="trackEvent('click_phone')">8 952 001-80-10</a></p>
         <p>Telegram, MAX — по номеру телефона</p>
       </div>
       <div>
         <h4>Зона обслуживания</h4>
         <p>Барнаул, Новоалтайск, пригород</p>
         <p>Ежедневно 08:00–22:00</p>
+        <div class="foot-links">
+          <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE6IjE2IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Отзывы на Авито</a>
+          <a href="https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125?m=83.73401%2C53.361556%2F19.18%2Fp%2F9.95%2Fr%2F-33.81" target="_blank" rel="noopener" onclick="trackEvent('click_2gis')">Отзывы на 2ГИС</a>
+        </div>
       </div>
     </div>
     <div class="foot-bottom">
@@ -474,8 +510,8 @@
     <div class="msg bot">Здравствуйте! Напишите, какая уборка нужна и площадь — рассчитаем стоимость.</div>
   </div>
   <div class="chat-msgr">
-    <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Telegram</a>
-    <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M MAX</a>
+    <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" onclick="trackEvent('click_telegram')">Telegram</a>
+    <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" onclick="trackEvent('click_max')">MAX</a>
   </div>
   <div class="chat-input">
     <input id="chatInput" type="text" placeholder="Ваше сообщение..." onkeydown="if(event.key==='Enter') sendChat()">
@@ -484,14 +520,22 @@
 </div>
 
 <script>
-  // ====== ВАШ WEBHOOK N8N (MAX) ======
+  // ====== WEBHOOK ЧАТА (MAX / n8n) ======
   const N8N_WEBHOOK = "https://avtomatizator22.ru/webhook/max-webhook";
 
+  // ====== WEBHOOK АНАЛИТИКИ (n8n → Google Sheets) ======
+  // Позже создадите в n8n webhook /site-events и вставите URL сюда.
+  const N8N_EVENTS_WEBHOOK = ""; // например: "https://avtomatizator22.ru/webhook/site-events"
+
   function toggleChat(){
-    document.getElementById('chatBox').classList.toggle('open');
+    const box = document.getElementById('chatBox');
+    const wasOpen = box.classList.contains('open');
+    box.classList.toggle('open');
+    if(!wasOpen) trackEvent('chat_open');
   }
   function openChat(){
     document.getElementById('chatBox').classList.add('open');
+    trackEvent('chat_open');
   }
 
   function addMsg(text, who){
@@ -509,6 +553,7 @@
     if(!text) return;
     addMsg(text, 'user');
     input.value = '';
+    trackEvent('chat_message');
 
     try{
       const res = await fetch(N8N_WEBHOOK, {
@@ -530,7 +575,6 @@
     }
   }
 
-  // Уникальный ID посетителя для сессии (чтобы n8n мог различать диалоги)
   function getChatId(){
     let id = localStorage.getItem('cleaning_chat_id');
     if(!id){
@@ -539,6 +583,43 @@
     }
     return id;
   }
+
+  // ====== АНАЛИТИКА ======
+  function getUtm(){
+    const p = new URLSearchParams(location.search);
+    return {
+      utm_source: p.get('utm_source') || '',
+      utm_medium: p.get('utm_medium') || '',
+      utm_campaign: p.get('utm_campaign') || ''
+    };
+  }
+
+  function trackEvent(eventName){
+    // Всегда пишем в консоль — удобно проверять
+    console.log('[analytics]', eventName);
+    if(!N8N_EVENTS_WEBHOOK) return; // если webhook ещё не настроен — молча выходим
+
+    const utm = getUtm();
+    const payload = {
+      timestamp: new Date().toISOString(),
+      event: eventName,
+      page: location.href,
+      referrer: document.referrer || '',
+      chat_id: getChatId(),
+      user_agent: navigator.userAgent,
+      ...utm
+    };
+    // sendBeacon не блокирует переход по ссылке
+    try{
+      navigator.sendBeacon(N8N_EVENTS_WEBHOOK, new Blob([JSON.stringify(payload)], {type:'application/json'}));
+    }catch(e){
+      // fallback
+      fetch(N8N_EVENTS_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload), keepalive:true}).catch(()=>{});
+    }
+  }
+
+  // Событие просмотра страницы
+  window.addEventListener('load', () => trackEvent('page_view'));
 
   // Мобильное меню
   document.getElementById('burger').addEventListener('click', () => {
