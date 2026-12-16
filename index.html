@@ -34,18 +34,27 @@
     position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
   .logo-mark{
     width:34px;height:34px;border-radius:10px;
     background:linear-gradient(135deg,var(--blue),var(--teal));
     display:grid;place-items:center;color:#fff;font-size:18px;
   }
-  .nav-links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+  .nav-links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
   .nav-links a:hover{color:var(--blue-dark)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .nav-messengers{display:flex;gap:8px}
+  .msgr-btn{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    font-size:17px;font-weight:700;color:#fff;transition:.2s;
+  }
+  .msgr-btn:hover{transform:translateY(-2px)}
+  .msgr-tg{background:#229ED9}
+  .msgr-max{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
   .nav-cta{
     background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
-    padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;
+    padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;
   }
   .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer}
 
@@ -70,6 +79,8 @@
   .btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 10px 24px rgba(14,165,233,.28)}
   .btn-primary:hover{transform:translateY(-2px)}
   .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-tg{background:#229ED9;color:#fff}
+  .btn-max{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff}
   .hero-card{
     background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);
     box-shadow:0 24px 60px rgba(15,23,42,.08);
@@ -143,10 +154,26 @@
   .form button{margin-top:4px}
   .note{font-size:12px;opacity:.85}
 
+  .msgr-strip{
+    display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;margin-top:28px;
+  }
+  .msgr-strip a{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;
+    font-weight:600;font-size:16px;color:#fff;transition:.2s;
+  }
+  .msgr-strip a:hover{transform:translateY(-2px)}
+
   footer{background:#0f172a;color:#cbd5e1;padding:48px 0 28px;margin-top:40px}
   .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-bottom:28px}
   footer h4{color:#fff;margin-bottom:10px;font-size:16px}
   footer p,footer a{font-size:14px;color:#94a3b8}
+  .foot-msgr{display:flex;gap:10px;margin-top:10px}
+  .foot-msgr a{
+    display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+    color:#fff;font-size:14px;font-weight:600;
+  }
   .foot-bottom{border-top:1px solid #1e293b;padding-top:18px;font-size:13px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   .chat-btn{
@@ -162,22 +189,29 @@
   .chat-box.open{display:flex}
   .chat-head{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;padding:14px 16px;font-weight:700;font-size:15px}
   .chat-head small{display:block;font-weight:400;opacity:.9;font-size:12px}
-  .chat-log{height:260px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
+  .chat-log{height:240px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
   .msg{max-width:80%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4}
   .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
   .msg.user{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
   .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
   .chat-input input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none}
   .chat-input button{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0 14px;cursor:pointer;font-weight:600}
+  .chat-msgr{
+    display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff;
+  }
+  .chat-msgr a{
+    flex:1;text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;
+  }
 
-  @media(max-width:860px){
-    .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
+  @media(max-width:980px){
     .nav-links{display:none}
     .nav-links.show{
       display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;
       background:#fff;padding:18px 20px;border-bottom:1px solid var(--line);gap:14px;
     }
     .burger{display:block}
+    .nav-cta{display:none}
+    .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
     .cta{padding:28px}
   }
 </style>
@@ -196,8 +230,14 @@
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="nav-cta" href="tel:+79520018010">8 952 001-80-10</a>
-    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <div class="nav-right">
+      <div class="nav-messengers">
+        <a class="msgr-btn msgr-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" title="Telegram-бот">✈</a>
+        <a class="msgr-btn msgr-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" title="MAX-бот">M</a>
+      </div>
+      <a class="nav-cta" href="tel:+79520018010">8 952 001-80-10</a>
+      <button class="burger" id="burger" aria-label="Меню">☰</button>
+    </div>
   </div>
 </header>
 
@@ -211,6 +251,8 @@
         <p>Уборка квартир, коттеджей и предприятий, химчистка мебели, уборка после ремонта. Приезжаем со своей химией и техникой, фиксируем цену до начала работ.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="openChat()">💬 Написать менеджеру</button>
+          <a class="btn btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Telegram</a>
+          <a class="btn btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M MAX</a>
           <a class="btn btn-ghost" href="tel:+79520018010">📞 Позвонить</a>
         </div>
       </div>
@@ -382,6 +424,11 @@
           <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
         </form>
       </div>
+
+      <div class="msgr-strip">
+        <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
+        <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M Написать в MAX</a>
+      </div>
     </div>
   </section>
 
@@ -393,6 +440,10 @@
       <div>
         <h4>Клининг на совесть</h4>
         <p>Уборка квартир, коттеджей и предприятий, химчистка мебели, уборка после ремонта. Барнаул и пригород.</p>
+        <div class="foot-msgr">
+          <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Telegram</a>
+          <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M MAX</a>
+        </div>
       </div>
       <div>
         <h4>Контакты</h4>
@@ -412,10 +463,8 @@
   </div>
 </footer>
 
-<!-- Кнопка чата внизу справа -->
 <button class="chat-btn" id="chatBtn" onclick="toggleChat()" aria-label="Открыть чат">💬</button>
 
-<!-- Окно чата -->
 <div class="chat-box" id="chatBox">
   <div class="chat-head">
     Менеджер «Клининг на совесть»
@@ -424,6 +473,10 @@
   <div class="chat-log" id="chatLog">
     <div class="msg bot">Здравствуйте! Напишите, какая уборка нужна и площадь — рассчитаем стоимость.</div>
   </div>
+  <div class="chat-msgr">
+    <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener">✈ Telegram</a>
+    <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">M MAX</a>
+  </div>
   <div class="chat-input">
     <input id="chatInput" type="text" placeholder="Ваше сообщение..." onkeydown="if(event.key==='Enter') sendChat()">
     <button onclick="sendChat()">➤</button>
@@ -431,10 +484,8 @@
 </div>
 
 <script>
-  // ==== НАСТРОЙКА ИНТЕГРАЦИИ С N8N ====
-  // Позже замените на ваш webhook из n8n, например:
-  // const N8N_WEBHOOK = "https://your-n8n-domain/webhook/cleaning-chat";
-  const N8N_WEBHOOK = "";
+  // ====== ВАШ WEBHOOK N8N (MAX) ======
+  const N8N_WEBHOOK = "https://avtomatizator22.ru/webhook/max-webhook";
 
   function toggleChat(){
     document.getElementById('chatBox').classList.toggle('open');
@@ -459,25 +510,34 @@
     addMsg(text, 'user');
     input.value = '';
 
-    // Если webhook не настроен — демо-ответ
-    if(!N8N_WEBHOOK){
-      setTimeout(() => {
-        addMsg('Спасибо! Менеджер скоро свяжется с вами. Пока можете позвонить: 8 952 001-80-10.', 'bot');
-      }, 600);
-      return;
-    }
-
     try{
       const res = await fetch(N8N_WEBHOOK, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, source: 'website' })
+        body: JSON.stringify({
+          message: text,
+          source: 'website',
+          chat_id: getChatId()
+        })
       });
-      const data = await res.json();
-      addMsg(data.reply || 'Спасибо! Мы получили ваше сообщение.', 'bot');
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      let data = {};
+      try { data = await res.json(); } catch(e) {}
+      const reply = data.reply || data.message || data.output || data.text || 'Спасибо! Менеджер скоро свяжется с вами.';
+      addMsg(reply, 'bot');
     }catch(e){
       addMsg('Не удалось отправить сообщение. Позвоните нам: 8 952 001-80-10.', 'bot');
     }
+  }
+
+  // Уникальный ID посетителя для сессии (чтобы n8n мог различать диалоги)
+  function getChatId(){
+    let id = localStorage.getItem('cleaning_chat_id');
+    if(!id){
+      id = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+      localStorage.setItem('cleaning_chat_id', id);
+    }
+    return id;
   }
 
   // Мобильное меню
