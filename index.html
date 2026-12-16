@@ -210,7 +210,7 @@
         <h1>Чистота, которой <span>можно доверять</span></h1>
         <p>Уборка квартир, коттеджей и предприятий, химчистка мебели, уборка после ремонта. Приезжаем со своей химией и техникой, фиксируем цену до начала работ.</p>
         <div class="hero-actions">
-          <button class="btn btn-primary" onclick="openChat()">💬 Написать ИИ-менеджеру</button>
+          <button class="btn btn-primary" onclick="openChat()">💬 Написать менеджеру</button>
           <a class="btn btn-ghost" href="tel:+79520018010">📞 Позвонить</a>
         </div>
       </div>
@@ -371,4 +371,120 @@
         <form class="form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.');">
           <input type="text" placeholder="Ваше имя" required>
           <input type="tel" placeholder="Телефон" required>
-         
+          <select>
+            <option>Стандартная уборка</option>
+            <option>Генеральная уборка</option>
+            <option>Уборка после ремонта</option>
+            <option>Химчистка мебели</option>
+            <option>Уборка предприятий</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Оставить заявку</button>
+          <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Клининг на совесть</h4>
+        <p>Уборка квартир, коттеджей и предприятий, химчистка мебели, уборка после ремонта. Барнаул и пригород.</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <p><a href="tel:+79520018010">8 952 001-80-10</a></p>
+        <p>Telegram, MAX — по номеру телефона</p>
+      </div>
+      <div>
+        <h4>Зона обслуживания</h4>
+        <p>Барнаул, Новоалтайск, пригород</p>
+        <p>Ежедневно 08:00–22:00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Клининг на совесть</span>
+      <span>Барнаул и пригород</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Кнопка чата внизу справа -->
+<button class="chat-btn" id="chatBtn" onclick="toggleChat()" aria-label="Открыть чат">💬</button>
+
+<!-- Окно чата -->
+<div class="chat-box" id="chatBox">
+  <div class="chat-head">
+    Менеджер «Клининг на совесть»
+    <small>Отвечаем 5–15 минут</small>
+  </div>
+  <div class="chat-log" id="chatLog">
+    <div class="msg bot">Здравствуйте! Напишите, какая уборка нужна и площадь — рассчитаем стоимость.</div>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="Ваше сообщение..." onkeydown="if(event.key==='Enter') sendChat()">
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+  // ==== НАСТРОЙКА ИНТЕГРАЦИИ С N8N ====
+  // Позже замените на ваш webhook из n8n, например:
+  // const N8N_WEBHOOK = "https://your-n8n-domain/webhook/cleaning-chat";
+  const N8N_WEBHOOK = "";
+
+  function toggleChat(){
+    document.getElementById('chatBox').classList.toggle('open');
+  }
+  function openChat(){
+    document.getElementById('chatBox').classList.add('open');
+  }
+
+  function addMsg(text, who){
+    const log = document.getElementById('chatLog');
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function sendChat(){
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+
+    // Если webhook не настроен — демо-ответ
+    if(!N8N_WEBHOOK){
+      setTimeout(() => {
+        addMsg('Спасибо! Менеджер скоро свяжется с вами. Пока можете позвонить: 8 952 001-80-10.', 'bot');
+      }, 600);
+      return;
+    }
+
+    try{
+      const res = await fetch(N8N_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, source: 'website' })
+      });
+      const data = await res.json();
+      addMsg(data.reply || 'Спасибо! Мы получили ваше сообщение.', 'bot');
+    }catch(e){
+      addMsg('Не удалось отправить сообщение. Позвоните нам: 8 952 001-80-10.', 'bot');
+    }
+  }
+
+  // Мобильное меню
+  document.getElementById('burger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
