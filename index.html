@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Клининг на совесть — уборка и химчистка в Барнауле</title>
-<meta name="description" content="Клининг на совесть: уборка квартир, коттеджей, предприятий, химчистка, уборка после ремонта. Барнаул и пригород. Ежедневно 08:00–22:00. 277 отзывов на Авито и 2ГИС.">
+<meta name="description" content="Клининг на совесть: уборка квартир, коттеджей, предприятий, химчистка, уборка после ремонта. Барнаул и пригород. Ежедневно 08:00–22:00. 277 отзывов на Авито и 16 на 2ГИС.">
 <style>
   :root{
     --blue:#0ea5e9;
@@ -82,7 +82,7 @@
   .btn-tg{background:#229ED9;color:#fff}
   .btn-max{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff}
   .hero-social{
-    display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    display:inline-flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap;
     background:#fff;border:1px solid var(--line);border-radius:999px;
     padding:8px 14px;font-size:14px;color:var(--muted);
   }
@@ -97,16 +97,22 @@
   .quick-list{display:grid;gap:10px;margin-top:14px}
   .quick-list div{display:flex;justify-content:space-between;font-size:14px;padding:10px 12px;background:var(--bg);border-radius:12px}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px;transition:.2s;
+    padding:22px;transition:.2s;display:flex;flex-direction:column;
   }
   .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.08)}
   .card .ico{font-size:26px;margin-bottom:10px}
   .card h3{font-size:17px;margin-bottom:6px}
   .card p{font-size:14px;color:var(--muted)}
   .card .price{margin-top:12px;font-weight:700;color:var(--blue-dark)}
+  .card details{margin-top:12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .card details summary{font-size:13px;font-weight:600;color:var(--blue-dark);cursor:pointer;list-style:none}
+  .card details summary::-webkit-details-marker{display:none}
+  .card details summary::after{content:" +";float:right;font-weight:700}
+  .card details[open] summary::after{content:" –"}
+  .card details p{margin-top:8px;font-size:13px;color:#334155;line-height:1.5}
 
   .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
   .price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
@@ -115,9 +121,9 @@
     position:absolute;top:-12px;left:24px;background:var(--blue);color:#fff;
     font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;
   }
-  .price-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .price-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;gap:12px}
   .price-row:last-child{border-bottom:none}
-  .price-row b{color:var(--blue-dark)}
+  .price-row b{color:var(--blue-dark);white-space:nowrap}
 
   .inc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
   .inc{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--line)}
@@ -131,11 +137,11 @@
     color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px;
   }
 
-  .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .ba{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .ba .ph{height:160px;background:linear-gradient(135deg,#e0f2fe,#ccfbf1);display:grid;place-items:center;color:var(--blue-dark);font-weight:600}
   .ba .cap{padding:14px 16px;font-size:14px;color:var(--muted)}
-  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .review{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--line)}
   .review .who{font-weight:700;margin-bottom:2px}
   .review .src{font-size:12px;color:var(--muted);margin-bottom:10px}
@@ -167,6 +173,11 @@
   }
   .form button{margin-top:4px}
   .note{font-size:12px;opacity:.85}
+  .lead-success{
+    background:#ffffff;color:#0f172a;border-radius:14px;padding:14px 16px;
+    font-size:14px;line-height:1.5;margin-top:6px;
+  }
+  .lead-success a{color:#0369a1;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
   .msgr-strip{
     display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
@@ -199,37 +210,44 @@
     font-size:26px;box-shadow:0 12px 30px rgba(14,165,233,.4);
   }
   .chat-box{
-    position:fixed;right:22px;bottom:94px;z-index:100;width:330px;max-width:calc(100vw - 32px);
+    position:fixed;right:22px;bottom:94px;z-index:100;width:350px;max-width:calc(100vw - 32px);
     background:#fff;border-radius:20px;border:1px solid var(--line);
     box-shadow:0 24px 60px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;
+    resize:both;min-height:420px;min-width:300px;max-height:80vh;
   }
   .chat-box.open{display:flex}
-  .chat-head{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;padding:14px 16px;font-weight:700;font-size:15px}
+  .chat-head{
+    background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
+    padding:14px 16px;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
   .chat-head small{display:block;font-weight:400;opacity:.9;font-size:12px}
-  .chat-log{height:240px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
-  .msg{max-width:80%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4}
+  .chat-close{
+    background:rgba(255,255,255,.18);border:none;color:#fff;cursor:pointer;
+    width:28px;height:28px;border-radius:8px;font-size:16px;line-height:1;
+    display:grid;place-items:center;flex-shrink:0;
+  }
+  .chat-close:hover{background:rgba(255,255,255,.3)}
+  .chat-log{flex:1;min-height:260px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
+  .msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
   .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
   .msg.user{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-  .chat-input input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none}
-  .chat-input button{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:0 14px;cursor:pointer;font-weight:600}
+  .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:flex-end}
+  .chat-input textarea{
+    flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    font-size:14px;outline:none;resize:none;font-family:inherit;line-height:1.4;
+    min-height:40px;max-height:120px;
+  }
+  .chat-input button{
+    background:var(--blue);color:#fff;border:none;border-radius:10px;
+    padding:0 14px;cursor:pointer;font-weight:600;height:40px;flex-shrink:0;
+  }
   .chat-msgr{
     display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff;
   }
   .chat-msgr a{
     flex:1;text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;
   }
-
-  .lead-success{
-    background:#ffffff;
-    color:#0f172a;
-    border-radius:14px;
-    padding:14px 16px;
-    font-size:14px;
-    line-height:1.5;
-    margin-top:6px;
-  }
-  .lead-success a{color:#0369a1;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
   @media(max-width:980px){
     .nav-links{display:none}
@@ -240,7 +258,11 @@
     .burger{display:block}
     .nav-cta{display:none}
     .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
+    .ba-grid,.reviews{grid-template-columns:1fr 1fr}
     .cta{padding:28px}
+  }
+  @media(max-width:640px){
+    .ba-grid,.reviews{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -295,10 +317,10 @@
         <h3>Быстрый расчёт</h3>
         <p>Ориентировочные цены — точную стоимость назовём после уточнения деталей.</p>
         <div class="quick-list">
-          <div><span>Стандартная уборка</span><b>от 5 000 ₽</b></div>
-          <div><span>Генеральная уборка</span><b>от 8 000 ₽</b></div>
-          <div><span>Уборка после ремонта</span><b>от 6 000 ₽</b></div>
-          <div><span>Химчистка мебели</span><b>от 3 000 ₽</b></div>
+          <div><span>Поддерживающая (1-комн.)</span><b>от 4 000 ₽</b></div>
+          <div><span>Генеральная (1-комн.)</span><b>от 7 000 ₽</b></div>
+          <div><span>Уборка после ремонта (1-комн.)</span><b>от 7 000 ₽</b></div>
+          <div><span>Мойка окон (2-створч.)</span><b>от 1 000 ₽</b></div>
         </div>
         <p style="margin-top:14px;font-size:13px">Минимальная сумма заказа — 3 500 ₽</p>
       </div>
@@ -308,17 +330,98 @@
   <section id="services">
     <div class="wrap">
       <h2>Наши клининговые услуги</h2>
-      <p class="sub">Поддерживающая и генеральная уборка, химчистка, уборка после ремонта и переезда.</p>
+      <p class="sub">Поддерживающая и генеральная уборка, уборка после ремонта, мойка окон, химчистка. Раскройте карточку, чтобы увидеть состав работ.</p>
       <div class="cards">
-        <div class="card"><div class="ico">🧹</div><h3>Стандартная уборка</h3><p>Поддерживающая уборка квартиры или дома.</p><div class="price">от 4 000 ₽</div></div>
-        <div class="card"><div class="ico">✨</div><h3>Генеральная уборка</h3><p>Глубокая уборка квартиры или дома.</p><div class="price">от 6 000 ₽</div></div>
-        <div class="card"><div class="ico">🍳</div><h3>Уборка кухни</h3><p>Полы, плита, раковина, фасады и рабочие зоны.</p><div class="price">от 5 000 ₽</div></div>
-        <div class="card"><div class="ico">🛁</div><h3>Уборка ванной</h3><p>Сантехника, плитка, зеркала и полы.</p><div class="price">от 5 000 ₽</div></div>
-        <div class="card"><div class="ico">🪟</div><h3>Мытьё окон</h3><p>Окна, рамы и подоконники с двух сторон.</p><div class="price">от 700 ₽</div></div>
-        <div class="card"><div class="ico">📦</div><h3>Уборка после переезда</h3><p>Подготовим жильё к заселению или сдаче.</p><div class="price">от 6 000 ₽</div></div>
-        <div class="card"><div class="ico">🏢</div><h3>Уборка предприятий</h3><p>Офисы, салоны, коммерческие помещения.</p><div class="price">по запросу</div></div>
-        <div class="card"><div class="ico">🛋️</div><h3>Химчистка мебели</h3><p>Диваны, кресла, матрасы, ковры.</p><div class="price">от 3 000 ₽</div></div>
-        <div class="card"><div class="ico">🏗️</div><h3>Уборка после ремонта</h3><p>Удаление строительной пыли и следов ремонта.</p><div class="price">от 6 000 ₽</div></div>
+        <div class="card">
+          <div class="ico">🧹</div>
+          <h3>Поддерживающая уборка</h3>
+          <p>Регулярная уборка квартиры или дома.</p>
+          <div class="price">от 4 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Обеспыливание горизонтальных и вертикальных поверхностей, протирание кухонного гарнитура снаружи, мойка варочной поверхности, ванной, унитаза, раковины. Полы — сухая и влажная уборка открытых участков.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">✨</div>
+          <h3>Генеральная уборка</h3>
+          <p>Глубокая уборка квартиры или дома.</p>
+          <div class="price">от 7 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток. Тщательная мойка полов. Уборка санузла: ванна, санузел, стены, раковина, краны. Дополнительно — кухонный гарнитур, холодильник, духовка, микроволновка, вытяжка.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">🍳</div>
+          <h3>Уборка кухни</h3>
+          <p>Полы, плита, раковина, фасады и рабочие зоны.</p>
+          <div class="price">от 5 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Мойка полов, варочной поверхности, раковины, протирание столешниц и фасадов. Обезжиривание кухонного гарнитура снаружи — от 3 000 ₽, снаружи и внутри — от 4 500 ₽. Мойка холодильника от 1 000 ₽, духовки от 1 000 ₽, микроволновки от 400 ₽, вытяжки от 500 ₽.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">🛁</div>
+          <h3>Уборка ванной</h3>
+          <p>Сантехника, плитка, зеркала и полы.</p>
+          <div class="price">от 5 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Мойка ванны, унитаза, раковины, кранов, сантехники. Протирание зеркал и плитки. При необходимости — мойка стен на всю высоту от 2 500 ₽, мойка душевой кабины от 300 ₽.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">🪟</div>
+          <h3>Мойка окон</h3>
+          <p>Окна, рамы и подоконники с двух сторон.</p>
+          <div class="price">от 1 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Мойка 2-створчатого окна — от 1 000 ₽, 3-створчатого — от 1 500 ₽, балконный проём с окном — 1 500 ₽. Панорамные окна — от 600 ₽/м² (с двух сторон). Окна после ремонта оцениваются индивидуально. Работы — при температуре до +5 °C.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">🏗️</div>
+          <h3>Уборка после ремонта</h3>
+          <p>Удаление строительной пыли и следов ремонта.</p>
+          <div class="price">от 7 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Обеспыливание потолков, стен, подоконников, плинтусов, полов. Отмывка строительных остатков: краска, скотч, наклейки, цементная затирка. Мойка сантехники, дверей, дверных проёмов. Снятие упаковки и остатков клея. 1-комн. — от 7 000 ₽, 2-комн. — от 10 000 ₽, 3-комн. — от 14 000 ₽.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">📦</div>
+          <h3>Уборка после переезда</h3>
+          <p>Подготовим жильё к заселению или сдаче.</p>
+          <div class="price">от 6 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Комплексная уборка перед заселением: обеспыливание, мойка полов, санузла, кухни. При необходимости — мытьё окон, стирка штор, глажка. Стоимость зависит от площади и состояния помещения.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">🏢</div>
+          <h3>Уборка предприятий</h3>
+          <p>Офисы, салоны, коммерческие помещения.</p>
+          <div class="price">по запросу</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Регулярная или разовая уборка офисов, салонов, магазинов. Мойка полов, протирание поверхностей, вынос мусора, уборка санузлов. Работаем с юридическими лицами, предоставляем закрывающие документы.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="ico">🛋️</div>
+          <h3>Химчистка мебели</h3>
+          <p>Диваны, кресла, матрасы, ковры.</p>
+          <div class="price">от 3 000 ₽</div>
+          <details>
+            <summary>Что входит</summary>
+            <p>Профессиональная химчистка мягкой мебели: диваны, кресла, матрасы, ковры. Удаление пятен, запахов, пыли и шерсти животных. Используем гипоаллергенные средства и профессиональное оборудование.</p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -326,49 +429,74 @@
   <section id="prices" style="background:#fff">
     <div class="wrap">
       <h2>Прозрачные цены на клининг</h2>
-      <p class="sub">Цена зависит от площади и объёма работ. Стоимость фиксируем до начала уборки.</p>
+      <p class="sub">Цены ориентировочные. Точную стоимость менеджер подтвердит после уточнения площади и состояния помещения.</p>
       <div class="price-grid">
         <div class="price-card">
-          <h3>Стандартная уборка</h3>
-          <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Поддерживающая уборка комнат, кухни, санузла и коридора.</p>
-          <div class="price-row"><span>до 30 м²</span><b>5 000 ₽</b></div>
-          <div class="price-row"><span>31–50 м²</span><b>7 000 ₽</b></div>
-          <div class="price-row"><span>51–70 м²</span><b>9 000 ₽</b></div>
-          <div class="price-row"><span>71–100 м²</span><b>11 000 ₽</b></div>
-          <div class="price-row"><span>100+ м²</span><b>от 13 000 ₽</b></div>
+          <h3>Генеральная уборка</h3>
+          <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка квартиры или дома.</p>
+          <div class="price-row"><span>1-комн. (35 м²)</span><b>7 000 ₽</b></div>
+          <div class="price-row"><span>2-комн. (50 м²)</span><b>от 9 000 ₽</b></div>
+          <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 13 000 ₽</b></div>
+          <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
         </div>
         <div class="price-card pop">
           <span class="pop-tag">ПОПУЛЯРНО</span>
-          <h3>Генеральная уборка</h3>
-          <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка после арендаторов, долгого проживания, праздников.</p>
-          <div class="price-row"><span>до 30 м²</span><b>8 000 ₽</b></div>
-          <div class="price-row"><span>31–50 м²</span><b>11 000 ₽</b></div>
-          <div class="price-row"><span>51–70 м²</span><b>14 000 ₽</b></div>
-          <div class="price-row"><span>71–100 м²</span><b>17 000 ₽</b></div>
-          <div class="price-row"><span>100+ м²</span><b>от 19 000 ₽</b></div>
+          <h3>Поддерживающая уборка</h3>
+          <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Регулярная уборка для поддержания чистоты.</p>
+          <div class="price-row"><span>1-комн. (35 м²)</span><b>от 4 000 ₽</b></div>
+          <div class="price-row"><span>2-комн. (50 м²)</span><b>от 5 500 ₽</b></div>
+          <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 7 500 ₽</b></div>
+          <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
+        </div>
+      </div>
+
+      <h3 style="margin:36px 0 14px">Уборка после ремонта</h3>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-row"><span>1-комн. (35 м², без мебели)</span><b>от 7 000 ₽</b></div>
+          <div class="price-row"><span>2-комн. (50 м², без мебели)</span><b>от 10 000 ₽</b></div>
+          <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 14 000 ₽</b></div>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
+          <div class="price-row"><span>Мебель после ремонта</span><b>отдельно</b></div>
+          <div class="price-row"><span>Мойка натяжных потолков</span><b>от 150 ₽/м²</b></div>
         </div>
       </div>
 
       <h3 style="margin:36px 0 14px">Дополнительные услуги</h3>
       <div class="price-grid">
         <div class="price-card">
-          <div class="price-row"><span>Мытьё окна (1 створка)</span><b>750 ₽</b></div>
-          <div class="price-row"><span>Мытьё холодильника</span><b>1 500 ₽</b></div>
-          <div class="price-row"><span>Мытьё духовки</span><b>1 000 ₽</b></div>
-          <div class="price-row"><span>Мытьё микроволновки</span><b>500 ₽</b></div>
-          <div class="price-row"><span>Мытьё вытяжки</span><b>от 500 ₽</b></div>
-          <div class="price-row"><span>Мытьё плиты</span><b>1 000 ₽</b></div>
+          <div class="price-row"><span>Мойка окна 2-створч.</span><b>от 1 000 ₽</b></div>
+          <div class="price-row"><span>Мойка окна 3-створч.</span><b>от 1 500 ₽</b></div>
+          <div class="price-row"><span>Балконный проём с окном</span><b>1 500 ₽</b></div>
+          <div class="price-row"><span>Панорамные окна</span><b>от 600 ₽/м²</b></div>
         </div>
         <div class="price-card">
-          <div class="price-row"><span>Мытьё кух. шкафов</span><b>от 1 000 ₽</b></div>
-          <div class="price-row"><span>Мытьё потолка</span><b>от 1 000 ₽</b></div>
-          <div class="price-row"><span>Стремянка</span><b>500 ₽</b></div>
-          <div class="price-row"><span>Химчистка мебели</span><b>от 3 000 ₽</b></div>
-          <div class="price-row"><span>Строительный пылесос</span><b>1 000 ₽</b></div>
-          <div class="price-row"><span>Парогенератор</span><b>1 000 ₽</b></div>
+          <div class="price-row"><span>Мойка холодильника</span><b>от 1 000 ₽</b></div>
+          <div class="price-row"><span>Мойка духовки</span><b>от 1 000 ₽</b></div>
+          <div class="price-row"><span>Мойка микроволновки</span><b>от 400 ₽</b></div>
+          <div class="price-row"><span>Мойка вытяжки</span><b>от 500 ₽</b></div>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span>Обезжирить гарнитур снаружи</span><b>от 3 000 ₽</b></div>
+          <div class="price-row"><span>Обезжирить снаружи и внутри</span><b>от 4 500 ₽</b></div>
+          <div class="price-row"><span>Мойка стен в ванной</span><b>от 2 500 ₽</b></div>
+          <div class="price-row"><span>Мойка душевой кабины</span><b>от 300 ₽</b></div>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span>Стирка штор (с навешиванием)</span><b>от 1 500 ₽</b></div>
+          <div class="price-row"><span>Глажка белья</span><b>от 1 200 ₽/час</b></div>
+          <div class="price-row"><span>Мойка посуды</span><b>1 200 ₽/час</b></div>
+          <div class="price-row"><span>Стирка белья (загрузка)</span><b>500 ₽</b></div>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span>Уборка за питомцем</span><b>от 500 ₽</b></div>
+          <div class="price-row"><span>Забрать/привезти ключи</span><b>от 500 ₽</b></div>
+          <div class="price-row"><span>Мойка натяжных потолков</span><b>от 150 ₽/м²</b></div>
         </div>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-top:14px">* Минимальная сумма заказа: 3 500 ₽</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:14px">* Минимальная сумма заказа — 3 500 ₽. Цены ориентировочные и носят ознакомительный характер.</p>
     </div>
   </section>
 
@@ -406,6 +534,8 @@
         <div class="ba"><div class="ph">Фото «После»</div><div class="cap">Кухня после уборки — чистые поверхности и полы</div></div>
         <div class="ba"><div class="ph">Фото «До»</div><div class="cap">Диван до химчистки</div></div>
         <div class="ba"><div class="ph">Фото «После»</div><div class="cap">Диван после химчистки</div></div>
+        <div class="ba"><div class="ph">Фото «До»</div><div class="cap">Ванная до уборки</div></div>
+        <div class="ba"><div class="ph">Фото «После»</div><div class="cap">Ванная после уборки</div></div>
       </div>
     </div>
   </section>
@@ -416,7 +546,7 @@
       <p class="sub">Оценка бесплатно • Ответ 5–15 минут • Работаем аккуратно • Фиксированная цена</p>
 
       <div class="reviews-note">
-        <span>⭐ Нам доверяют: <b>277 отзывов</b> на Авито и 2ГИС.</span>
+        <span>⭐ Нам доверяют: <b>277 отзывов на Авито</b> и <b>16 на 2ГИС</b>.</span>
         <span>Читать все отзывы:</span>
         <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE6IjE2IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Авито</a>
         <a href="https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125?m=83.73401%2C53.361556%2F19.18%2Fp%2F9.95%2Fr%2F-33.81" target="_blank" rel="noopener" onclick="trackEvent('click_2gis')">2ГИС</a>
@@ -424,9 +554,11 @@
 
       <div class="reviews">
         <div class="review"><div class="who">Елена Смирнова</div><div class="src">2ГИС</div><p>Заказывала генеральную уборку перед выпиской из роддома. Квартира сияет! Очень вежливые девушки, всё отмыли, даже духовку. Рекомендую!</p></div>
-        <div class="review"><div class="who">Алексей Петров</div><div class="src">Яндекс Карты</div><p>Отлично справились с послестроительной уборкой. Было очень много пыли, сейчас воздух чистый. Цену назвали сразу, без сюрпризов.</p></div>
-        <div class="review"><div class="who">Мария Волкова</div><div class="src">Avito</div><p>Регулярно заказываю поддерживающую уборку. Экономлю кучу времени. Нравится, что используют свои средства и технику.</p></div>
+        <div class="review"><div class="who">Алексей Петров</div><div class="src">Авито</div><p>Отлично справились с послестроительной уборкой. Было очень много пыли, сейчас воздух чистый. Цену назвали сразу, без сюрпризов.</p></div>
+        <div class="review"><div class="who">Мария Волкова</div><div class="src">Авито</div><p>Регулярно заказываю поддерживающую уборку. Экономлю кучу времени. Нравится, что используют свои средства и технику.</p></div>
         <div class="review"><div class="who">Дмитрий К.</div><div class="src">2ГИС</div><p>Отмыли окна на 5+, теперь столько света в квартире! Приехали вовремя, работали быстро и аккуратно. Буду обращаться ещё.</p></div>
+        <div class="review"><div class="who">Ольга Т.</div><div class="src">Авито</div><p>Заказывала уборку после ремонта в двушке. Всё отмыли, строительную пыль убрали полностью. Приятно, что цена не изменилась по ходу работы.</p></div>
+        <div class="review"><div class="who">Иван С.</div><div class="src">2ГИС</div><p>Химчистили диван после кота. Запах и шерсть ушли, ткань выглядит как новая. Отдельное спасибо за аккуратность.</p></div>
       </div>
     </div>
   </section>
@@ -435,14 +567,14 @@
     <div class="wrap">
       <h2>Частые вопросы</h2>
       <p class="sub">Коротко о стоимости, сроках и оплате.</p>
-      <details open><summary>Сколько стоит уборка?</summary><p>Стандартная уборка от 5 000 ₽, генеральная — от 8 000 ₽. Точная цена зависит от площади и типа уборки. Минимальная сумма заказа — 3 500 ₽.</p></details>
-      <details><summary>Что входит в генеральную уборку?</summary><p>Влажная уборка всех поверхностей, мытьё полов, удаление жира на кухне, дезинфекция санузлов, мытьё плитки от пола до потолка, обеспыливание всех поверхностей.</p></details>
+      <details open><summary>Сколько стоит уборка?</summary><p>Поддерживающая уборка 1-комнатной квартиры — от 4 000 ₽, генеральная — от 7 000 ₽, уборка после ремонта — от 7 000 ₽. Точная цена зависит от площади и состояния помещения. Минимальная сумма заказа — 3 500 ₽.</p></details>
+      <details><summary>Что входит в генеральную уборку?</summary><p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток. Тщательная мойка полов. Уборка санузла: ванна, санузел, стены, раковина, краны. Дополнительно — кухонный гарнитур, холодильник, духовка, микроволновка, вытяжка.</p></details>
       <details><summary>Как быстро вы отвечаете?</summary><p>Оценка стоимости и ответ менеджера — в течение 5–15 минут в рабочее время. Возможен срочный выезд в день обращения. Работаем ежедневно с 08:00 до 22:00.</p></details>
       <details><summary>Нужно ли покупать химию и инвентарь?</summary><p>Нет, сотрудники приезжают со своей химией и инвентарём. Дополнительно оплачивается только доставка строительного пылесоса, стремянки, парогенератора.</p></details>
       <details><summary>Работаете с ИП и ООО?</summary><p>Да. Предоставляем чеки, договор, акт и закрывающие документы.</p></details>
       <details><summary>Как происходит оплата?</summary><p>После выполнения работы: наличными, QR-кодом или безналом по счёту. Предоплата не требуется, стоимость фиксируем заранее.</p></details>
-      <details><summary>Можно ли убираться с домашними животными?</summary><p>Да, используем гипоаллергенные средства, безопасные для животных.</p></details>
-      <details><summary>Какие районы обслуживаете?</summary><p>Барнаул, Новоалтайск, пригород: Фирсово, Южный, Власиха, Гоньба, Сибирская Долина.</p></details>
+      <details><summary>Можно ли убираться с домашними животными?</summary><p>Да, используем гипоаллергенные средства, безопасные для животных. Если в квартире есть животные, цена может быть увеличена из-за сложности уборки шерсти.</p></details>
+      <details><summary>Какие районы обслуживаете?</summary><p>Барнаул, Новоалтайск, пригород: Фирсово, Южный, Власиха, Гоньба.</p></details>
     </div>
   </section>
 
@@ -457,9 +589,10 @@
           <input type="text" id="leadName" placeholder="Ваше имя" required>
           <input type="tel" id="leadPhone" placeholder="Телефон" required>
           <select id="leadService">
-            <option>Стандартная уборка</option>
+            <option>Поддерживающая уборка</option>
             <option>Генеральная уборка</option>
             <option>Уборка после ремонта</option>
+            <option>Мойка окон</option>
             <option>Химчистка мебели</option>
             <option>Уборка предприятий</option>
           </select>
@@ -467,7 +600,7 @@
           <p class="note">Позвоним только 1 раз для уточнения деталей и озвучивания стоимости. Без спама.</p>
           <div id="leadSuccess" class="lead-success" hidden>
             <b>Спасибо! Заявка отправлена.</b><br>
-            Мы свяжемся с вами в ближайшее время.<br>
+            Мы свяжемся с вами в течение 5–15 минут в рабочее время.<br>
             Если не дозвонились — напишите нам в <a href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener">MAX</a> или позвоните: <a href="tel:+79520018010">8 952 001-80-10</a>.
           </div>
         </form>
@@ -503,8 +636,8 @@
         <p>Барнаул, Новоалтайск, пригород</p>
         <p>Ежедневно 08:00–22:00</p>
         <div class="foot-links">
-          <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE6IjE2IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Отзывы на Авито</a>
-          <a href="https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125?m=83.73401%2C53.361556%2F19.18%2Fp%2F9.95%2Fr%2F-33.81" target="_blank" rel="noopener" onclick="trackEvent('click_2gis')">Отзывы на 2ГИС</a>
+          <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE6IjE2IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Отзывы на Авито (277)</a>
+          <a href="https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125?m=83.73401%2C53.361556%2F19.18%2Fp%2F9.95%2Fr%2F-33.81" target="_blank" rel="noopener" onclick="trackEvent('click_2gis')">Отзывы на 2ГИС (16)</a>
         </div>
       </div>
     </div>
@@ -519,8 +652,11 @@
 
 <div class="chat-box" id="chatBox">
   <div class="chat-head">
-    Менеджер «Клининг на совесть»
-    <small>Отвечаем 5–15 минут</small>
+    <div>
+      Менеджер «Клининг на совесть»
+      <small>Отвечаем 5–15 минут</small>
+    </div>
+    <button class="chat-close" onclick="closeChat()" aria-label="Закрыть чат">×</button>
   </div>
   <div class="chat-log" id="chatLog">
     <div class="msg bot">Здравствуйте! Напишите, какая уборка нужна и площадь — рассчитаем стоимость.</div>
@@ -530,16 +666,13 @@
     <a class="btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" onclick="trackEvent('click_max')">MAX</a>
   </div>
   <div class="chat-input">
-    <input id="chatInput" type="text" placeholder="Ваше сообщение..." onkeydown="if(event.key==='Enter') sendChat()">
+    <textarea id="chatInput" placeholder="Ваше сообщение..." rows="1"></textarea>
     <button onclick="sendChat()">➤</button>
   </div>
 </div>
 
 <script>
-  // ====== WEBHOOK ЧАТА (ИИ-агент) ======
   const N8N_WEBHOOK = "https://avtomatizator22.ru/webhook/site-chat";
-
-  // ====== WEBHOOK АНАЛИТИКИ ======
   const N8N_EVENTS_WEBHOOK = "https://avtomatizator22.ru/webhook/site-events";
 
   function toggleChat(){
@@ -551,6 +684,9 @@
   function openChat(){
     document.getElementById('chatBox').classList.add('open');
     trackEvent('chat_open');
+  }
+  function closeChat(){
+    document.getElementById('chatBox').classList.remove('open');
   }
 
   function addMsg(text, who){
@@ -568,6 +704,7 @@
     if(!text) return;
     addMsg(text, 'user');
     input.value = '';
+    input.style.height = 'auto';
     trackEvent('chat_message');
 
     try{
@@ -589,6 +726,19 @@
       addMsg('Не удалось отправить сообщение. Позвоните нам: 8 952 001-80-10.', 'bot');
     }
   }
+
+  // Enter — отправить, Shift+Enter — новая строка
+  const chatInput = document.getElementById('chatInput');
+  chatInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      sendChat();
+    }
+  });
+  chatInput.addEventListener('input', () => {
+    chatInput.style.height = 'auto';
+    chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
+  });
 
   function getChatId(){
     let id = localStorage.getItem('cleaning_chat_id');
@@ -612,7 +762,6 @@
   function trackEvent(eventName){
     console.log('[analytics]', eventName);
     if(!N8N_EVENTS_WEBHOOK) return;
-
     const utm = getUtm();
     const payload = {
       timestamp: new Date().toISOString(),
@@ -632,7 +781,6 @@
     }).catch(() => {});
   }
 
-  // Событие просмотра страницы
   window.addEventListener('load', () => trackEvent('page_view'));
 
   // Мобильное меню
