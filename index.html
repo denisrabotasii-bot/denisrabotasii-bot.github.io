@@ -10,255 +10,299 @@
     --blue:#0ea5e9;
     --blue-dark:#0369a1;
     --teal:#14b8a6;
-    --ink:#0f172a;
-    --muted:#64748b;
-    --bg:#f8fafc;
-    --card:#ffffff;
-    --line:#e2e8f0;
+    --ink:#f1f5f9;
+    --muted:#94a3b8;
+    --bg:#0b1220;
+    --bg-2:#111c2e;
+    --card:#152238;
+    --card-2:#1a2b45;
+    --line:#24344d;
     --radius:18px;
+    --shadow:0 24px 60px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     color:var(--ink);background:var(--bg);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  section{padding:64px 0}
-  h1,h2,h3{line-height:1.2}
-  h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
-  .sub{color:var(--muted);max-width:640px;margin-bottom:32px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  section{padding:80px 0}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:clamp(28px,4.2vw,42px);margin-bottom:12px}
+  .sub{color:var(--muted);max-width:660px;margin-bottom:36px;font-size:17px}
+  .accent{color:var(--blue)}
 
+  /* Header */
   header{
-    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:50;background:rgba(11,18,32,.85);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;white-space:nowrap}
   .logo-mark{
-    width:34px;height:34px;border-radius:10px;
+    width:38px;height:38px;border-radius:12px;
     background:linear-gradient(135deg,var(--blue),var(--teal));
-    display:grid;place-items:center;color:#fff;font-size:18px;
+    display:grid;place-items:center;color:#fff;font-size:19px;
   }
-  .nav-links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
-  .nav-links a:hover{color:var(--blue-dark)}
+  .nav-links{display:flex;gap:24px;font-size:15px;color:var(--muted)}
+  .nav-links a:hover{color:#fff}
   .nav-right{display:flex;align-items:center;gap:10px}
   .nav-messengers{display:flex;gap:8px}
   .msgr-btn{
-    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-    font-size:13px;font-weight:800;color:#fff;transition:.2s;
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#fff;transition:.2s;
   }
   .msgr-btn:hover{transform:translateY(-2px)}
   .msgr-tg{background:#229ED9}
   .msgr-max{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
   .nav-cta{
     background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
-    padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;
+    padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;
+    box-shadow:0 10px 24px rgba(14,165,233,.3);
   }
-  .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer}
+  .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer;color:#fff}
 
+  /* Hero */
   .hero{
-    background:radial-gradient(1200px 500px at 80% -10%,rgba(20,184,166,.18),transparent),
-               radial-gradient(900px 400px at 0% 0%,rgba(14,165,233,.16),transparent);
-    padding:72px 0 64px;
+    position:relative;overflow:hidden;padding:90px 0 80px;
+    background:
+      linear-gradient(180deg,rgba(11,18,32,.82) 0%,rgba(11,18,32,.92) 70%,var(--bg) 100%),
+      radial-gradient(900px 500px at 85% 10%,rgba(20,184,166,.28),transparent 60%),
+      radial-gradient(700px 400px at 0% 0%,rgba(14,165,233,.25),transparent 60%),
+      url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
   }
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
   .badge{
-    display:inline-block;background:#e0f2fe;color:var(--blue-dark);
-    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:16px;
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(14,165,233,.16);color:#7dd3fc;
+    border:1px solid rgba(14,165,233,.35);
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:20px;
   }
-  .hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:16px}
-  .hero h1 span{background:linear-gradient(135deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:18px;margin-bottom:26px;max-width:520px}
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#22d3ee;box-shadow:0 0 10px #22d3ee}
+  .hero h1{font-size:clamp(34px,5.2vw,58px);margin-bottom:18px}
+  .hero h1 span{
+    background:linear-gradient(135deg,#38bdf8,#2dd4bf);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:#cbd5e1;font-size:19px;margin-bottom:28px;max-width:560px}
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;
-    font-weight:600;font-size:16px;border:none;cursor:pointer;transition:.2s;
+    display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;
+    font-weight:700;font-size:16px;border:none;cursor:pointer;transition:.2s;
   }
-  .btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 10px 24px rgba(14,165,233,.28)}
+  .btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 14px 32px rgba(14,165,233,.35)}
   .btn-primary:hover{transform:translateY(-2px)}
-  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
   .btn-tg{background:#229ED9;color:#fff}
   .btn-max{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff}
-  .hero-social{
-    display:inline-flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap;
-    background:#fff;border:1px solid var(--line);border-radius:999px;
-    padding:8px 14px;font-size:14px;color:var(--muted);
-  }
-  .hero-social b{color:var(--ink)}
-  .hero-social a{color:var(--blue-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-  .hero-card{
-    background:#fff;border-radius:24px;padding:26px;border:1px solid var(--line);
-    box-shadow:0 24px 60px rgba(15,23,42,.08);
-  }
-  .hero-card h3{font-size:18px;margin-bottom:6px}
-  .hero-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
-  .quick-list{display:grid;gap:10px;margin-top:14px}
-  .quick-list div{display:flex;justify-content:space-between;font-size:14px;padding:10px 12px;background:var(--bg);border-radius:12px}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px;transition:.2s;display:flex;flex-direction:column;
+  .hero-stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+  .hero-stats div{display:flex;flex-direction:column}
+  .hero-stats b{font-size:26px;color:#fff;line-height:1.1}
+  .hero-stats span{font-size:13px;color:var(--muted)}
+
+  .hero-social{
+    display:inline-flex;align-items:center;gap:8px;margin-top:22px;flex-wrap:wrap;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:9px 16px;font-size:14px;color:#cbd5e1;backdrop-filter:blur(8px);
   }
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.08)}
-  .card .ico{font-size:26px;margin-bottom:10px}
-  .card h3{font-size:17px;margin-bottom:6px}
+  .hero-social b{color:#fff}
+  .hero-social a{color:#7dd3fc;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+  .hero-card{
+    background:rgba(21,34,56,.82);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px;
+    box-shadow:var(--shadow);
+  }
+  .hero-card h3{font-size:19px;margin-bottom:6px}
+  .hero-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .quick-list{display:grid;gap:10px;margin-top:6px}
+  .quick-list div{display:flex;justify-content:space-between;font-size:14px;padding:12px 14px;background:rgba(255,255,255,.05);border-radius:12px}
+  .quick-list b{color:#7dd3fc}
+
+  /* Services */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:.25s;display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(14,165,233,.5);box-shadow:0 20px 44px rgba(0,0,0,.35)}
+  .card .ico{font-size:28px;margin-bottom:12px}
+  .card h3{font-size:18px;margin-bottom:6px}
   .card p{font-size:14px;color:var(--muted)}
-  .card .price{margin-top:12px;font-weight:700;color:var(--blue-dark)}
-  .card details{margin-top:12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-  .card details summary{font-size:13px;font-weight:600;color:var(--blue-dark);cursor:pointer;list-style:none}
+  .card .price{margin-top:14px;font-weight:800;color:#7dd3fc;font-size:17px}
+  .card details{margin-top:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+  .card details summary{font-size:13px;font-weight:700;color:#7dd3fc;cursor:pointer;list-style:none}
   .card details summary::-webkit-details-marker{display:none}
   .card details summary::after{content:" +";float:right;font-weight:700}
   .card details[open] summary::after{content:" –"}
-  .card details p{margin-top:8px;font-size:13px;color:#334155;line-height:1.5}
+  .card details p{margin-top:9px;font-size:13px;color:#cbd5e1;line-height:1.55}
 
-  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-  .price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .price-card.pop{border:2px solid var(--blue);position:relative}
+  /* Prices */
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+  .price-card{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .price-card.pop{border:2px solid var(--blue);position:relative;box-shadow:0 0 0 4px rgba(14,165,233,.12)}
   .pop-tag{
-    position:absolute;top:-12px;left:24px;background:var(--blue);color:#fff;
-    font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;
+    position:absolute;top:-13px;left:26px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
+    font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;
   }
-  .price-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;gap:12px}
+  .price-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px;gap:12px;color:#cbd5e1}
   .price-row:last-child{border-bottom:none}
-  .price-row b{color:var(--blue-dark);white-space:nowrap}
+  .price-row b{color:#7dd3fc;white-space:nowrap}
 
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .step{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--line)}
+  /* Why us */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .why{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .why .ico{font-size:26px;margin-bottom:12px}
+  .why h3{font-size:17px;margin-bottom:8px}
+  .why p{font-size:14px;color:var(--muted)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .step{background:linear-gradient(180deg,var(--card),var(--card-2));border-radius:var(--radius);padding:26px;border:1px solid var(--line)}
   .step .num{
-    width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--teal));
-    color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px;
+    width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--teal));
+    color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px;font-size:18px;
   }
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{font-size:14px;color:var(--muted)}
 
-  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .ba{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
-  .ba .ph{height:160px;background:linear-gradient(135deg,#e0f2fe,#ccfbf1);display:grid;place-items:center;color:var(--blue-dark);font-weight:600}
+  /* Before/After */
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .ba{background:linear-gradient(180deg,var(--card),var(--card-2));border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .ba .ph{height:170px;background:linear-gradient(135deg,rgba(14,165,233,.2),rgba(20,184,166,.2));display:grid;place-items:center;color:#7dd3fc;font-weight:700}
   .ba .cap{padding:14px 16px;font-size:14px;color:var(--muted)}
-  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .review{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--line)}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:linear-gradient(180deg,var(--card),var(--card-2));border-radius:var(--radius);padding:24px;border:1px solid var(--line)}
+  .review .stars{color:#fbbf24;font-size:15px;margin-bottom:8px;letter-spacing:2px}
   .review .who{font-weight:700;margin-bottom:2px}
   .review .src{font-size:12px;color:var(--muted);margin-bottom:10px}
-  .review p{font-size:14px;color:#334155}
+  .review p{font-size:14px;color:#cbd5e1}
   .reviews-note{
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-    background:#fff;border:1px solid var(--line);border-radius:14px;
-    padding:12px 16px;font-size:14px;color:var(--muted);margin-bottom:18px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;font-size:14px;color:var(--muted);margin-bottom:22px;
   }
-  .reviews-note b{color:var(--ink)}
-  .reviews-note a{color:var(--blue-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .reviews-note b{color:#fff}
+  .reviews-note a{color:#7dd3fc;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-  summary{cursor:pointer;font-weight:600;list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";float:right;color:var(--blue);font-weight:700}
-  details[open] summary::after{content:"–"}
-  details p{margin-top:10px;font-size:14px;color:var(--muted)}
+  /* FAQ */
+  details.faq{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  details.faq summary{cursor:pointer;font-weight:700;list-style:none;color:#fff}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";float:right;color:#7dd3fc;font-weight:800}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin-top:10px;font-size:14px;color:var(--muted)}
 
+  /* CTA */
   .cta{
-    background:linear-gradient(135deg,#0ea5e9,#14b8a6);color:#fff;border-radius:28px;
-    padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
+    background:
+      linear-gradient(135deg,rgba(14,165,233,.95),rgba(20,184,166,.95)),
+      url("https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+    color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;
+    box-shadow:0 30px 70px rgba(14,165,233,.35);
   }
   .cta h2{color:#fff}
-  .cta p{opacity:.92;margin-bottom:0}
+  .cta p{opacity:.95;margin-bottom:0;font-size:16px}
   .form{display:grid;gap:12px}
   .form input,.form select{
-    width:100%;padding:14px 16px;border-radius:12px;border:none;font-size:15px;outline:none;
+    width:100%;padding:15px 18px;border-radius:12px;border:none;font-size:15px;outline:none;
+    background:#fff;color:#0f172a;
   }
   .form button{margin-top:4px}
-  .note{font-size:12px;opacity:.85}
+  .note{font-size:12px;opacity:.9}
   .lead-success{
-    background:#ffffff;color:#0f172a;border-radius:14px;padding:14px 16px;
-    font-size:14px;line-height:1.5;margin-top:6px;
+    background:#fff;color:#0f172a;border-radius:14px;padding:16px 18px;
+    font-size:14px;line-height:1.55;margin-top:8px;
   }
-  .lead-success a{color:#0369a1;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .lead-success a{color:#0369a1;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
   .msgr-strip{
-    display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
-    background:#f1f5f9;
-    border:1px solid #cbd5e1;
-    box-shadow:0 8px 24px rgba(15,23,42,.06);
-    border-radius:var(--radius);
-    padding:22px;
-    margin-top:28px;
+    display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;margin-top:30px;box-shadow:var(--shadow);
   }
   .msgr-strip a{
-    display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;
-    font-weight:600;font-size:16px;color:#fff;transition:.2s;
+    display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;
+    font-weight:700;font-size:16px;color:#fff;transition:.2s;
   }
   .msgr-strip a:hover{transform:translateY(-2px)}
 
-  footer{background:#0f172a;color:#cbd5e1;padding:48px 0 28px;margin-top:40px}
-  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-bottom:28px}
-  footer h4{color:#fff;margin-bottom:10px;font-size:16px}
+  /* Footer */
+  footer{background:#070d18;color:#94a3b8;padding:56px 0 30px;margin-top:60px;border-top:1px solid var(--line)}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;margin-bottom:30px}
+  footer h4{color:#fff;margin-bottom:12px;font-size:16px}
   footer p,footer a{font-size:14px;color:#94a3b8}
-  .foot-msgr{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .foot-msgr{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
   .foot-msgr a{
-    display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
-    color:#fff;font-size:14px;font-weight:600;
+    display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;
+    color:#fff;font-size:14px;font-weight:700;
   }
-  .foot-links{display:grid;gap:6px;margin-top:8px}
+  .foot-links{display:grid;gap:8px;margin-top:8px}
   .foot-links a{text-decoration:underline;text-underline-offset:3px}
   .foot-links a:hover{color:#fff}
-  .foot-bottom{border-top:1px solid #1e293b;padding-top:18px;font-size:13px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot-bottom{border-top:1px solid #1a2638;padding-top:20px;font-size:13px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+  /* Chat */
   .chat-btn{
-    position:fixed;right:22px;bottom:22px;z-index:100;width:60px;height:60px;border-radius:50%;
+    position:fixed;right:22px;bottom:22px;z-index:100;width:62px;height:62px;border-radius:50%;
     background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border:none;cursor:pointer;
-    font-size:26px;box-shadow:0 12px 30px rgba(14,165,233,.4);
+    font-size:27px;box-shadow:0 14px 34px rgba(14,165,233,.5);
   }
   .chat-box{
-    position:fixed;right:22px;bottom:94px;z-index:100;width:400px;max-width:calc(100vw - 32px);
+    position:fixed;right:22px;bottom:96px;z-index:100;width:410px;max-width:calc(100vw - 32px);
     background:#fff;border-radius:20px;border:1px solid var(--line);
-    box-shadow:0 24px 60px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;
-    resize:both;min-height:540px;min-width:320px;max-height:85vh;
+    box-shadow:0 28px 70px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden;
+    resize:both;min-height:540px;min-width:320px;max-height:85vh;color:#0f172a;
   }
   .chat-box.open{display:flex}
   .chat-head{
     background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
-    padding:14px 16px;font-weight:700;font-size:15px;
+    padding:15px 18px;font-weight:700;font-size:15px;
     display:flex;align-items:center;justify-content:space-between;gap:10px;
   }
-  .chat-head small{display:block;font-weight:400;opacity:.9;font-size:12px}
+  .chat-head small{display:block;font-weight:400;opacity:.92;font-size:12px}
   .chat-close{
     background:rgba(255,255,255,.18);border:none;color:#fff;cursor:pointer;
-    width:28px;height:28px;border-radius:8px;font-size:16px;line-height:1;
+    width:30px;height:30px;border-radius:9px;font-size:17px;line-height:1;
     display:grid;place-items:center;flex-shrink:0;
   }
-  .chat-close:hover{background:rgba(255,255,255,.3)}
-  .chat-log{flex:1;min-height:320px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
-  .msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
-  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .chat-close:hover{background:rgba(255,255,255,.32)}
+  .chat-log{flex:1;min-height:320px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f1f5f9}
+  .msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+  .msg.bot{background:#fff;border:1px solid #e2e8f0;align-self:flex-start;border-bottom-left-radius:4px}
   .msg.user{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:flex-end}
+  .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e8f0;align-items:flex-end;background:#fff}
   .chat-input textarea{
-    flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    flex:1;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;
     font-size:14px;outline:none;resize:none;font-family:inherit;line-height:1.4;
-    min-height:40px;max-height:120px;
+    min-height:40px;max-height:120px;color:#0f172a;background:#fff;
   }
   .chat-input button{
     background:var(--blue);color:#fff;border:none;border-radius:10px;
-    padding:0 14px;cursor:pointer;font-weight:600;height:40px;flex-shrink:0;
+    padding:0 15px;cursor:pointer;font-weight:700;height:40px;flex-shrink:0;
   }
-  .chat-msgr{
-    display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff;
-  }
-  .chat-msgr a{
-    flex:1;text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;
-  }
+  .chat-msgr{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e8f0;background:#fff}
+  .chat-msgr a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:700;color:#fff}
 
   @media(max-width:980px){
     .nav-links{display:none}
     .nav-links.show{
-      display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;
-      background:#fff;padding:18px 20px;border-bottom:1px solid var(--line);gap:14px;
+      display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
+      background:var(--bg-2);padding:18px 22px;border-bottom:1px solid var(--line);gap:14px;
     }
     .burger{display:block}
     .nav-cta{display:none}
     .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
     .ba-grid,.reviews{grid-template-columns:1fr 1fr}
-    .cta{padding:28px}
+    .cta{padding:32px}
   }
   @media(max-width:640px){
     .ba-grid,.reviews{grid-template-columns:1fr}
@@ -275,6 +319,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#services">Услуги</a>
       <a href="#prices">Цены</a>
+      <a href="#why">Почему мы</a>
       <a href="#works">Работы</a>
       <a href="#reviews">Отзывы</a>
       <a href="#faq">Вопросы</a>
@@ -305,6 +350,11 @@
           <a class="btn btn-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" onclick="trackEvent('click_max')">MAX</a>
           <a class="btn btn-ghost" href="tel:+79520018010" onclick="trackEvent('click_phone')">📞 Позвонить</a>
         </div>
+        <div class="hero-stats">
+          <div><b>290+</b><span>отзывов</span></div>
+          <div><b>4.9★</b><span>средняя оценка</span></div>
+          <div><b>8:00–22:00</b><span>ежедневно</span></div>
+        </div>
         <div class="hero-social">
           <span>⭐ <b>Более 290 отзывов</b> о нашей работе</span>
           <a href="https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044?context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjE7czoxOiJ4IjtzOjE6IjE2IjtzOjE2OiJxMEVVTzR2bVN6UHZpTmVXIjt9QPGb6T8AAAA" target="_blank" rel="noopener" onclick="trackEvent('click_avito')">Авито</a>
@@ -321,7 +371,7 @@
           <div><span>Уборка после ремонта (1-комн.)</span><b>от 7 000 ₽</b></div>
           <div><span>Мойка окон (2-створч., с 2 сторон)</span><b>от 1 000 ₽</b></div>
         </div>
-        <p style="margin-top:14px;font-size:13px">Минимальная сумма заказа — 3 500 ₽</p>
+        <p style="margin-top:16px;font-size:13px;color:#94a3b8">Минимальная сумма заказа — 3 500 ₽</p>
       </div>
     </div>
   </section>
@@ -348,7 +398,7 @@
           <div class="price">от 6 000 ₽</div>
           <details>
             <summary>Что входит</summary>
-            <p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток, фасады кухонного гарнитура от свежих жировых отложений. Тщательная мойка полов (легкая мебель отодвигается). Уборка санузла: ванна, санузел (стена вокруг унитаза), раковина, краны. Дополнительно — кухонный гарнитур снаружи (застарелые жировые отложения), кухонный гарнитур внутри шкафов, холодильник, духовка, микроволновка, вытяжка, стены в ванной комнате.</p>
+            <p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток, фасады кухонного гарнитура от свежих жировых отложений. Тщательная мойка полов (лёгкая мебель отодвигается). Уборка санузла: ванна, санузел (стена вокруг унитаза), раковина, краны. Дополнительно — кухонный гарнитур снаружи (застарелые жировые отложения), кухонный гарнитур внутри шкафов, холодильник, духовка, микроволновка, вытяжка, стены в ванной комнате.</p>
           </details>
         </div>
         <div class="card">
@@ -425,7 +475,7 @@
     </div>
   </section>
 
-  <section id="prices" style="background:#fff">
+  <section id="prices" style="background:var(--bg-2)">
     <div class="wrap">
       <h2>Прозрачные цены на клининг</h2>
       <p class="sub">Цены ориентировочные. Точную стоимость менеджер подтвердит после уточнения площади и состояния помещения.</p>
@@ -438,7 +488,8 @@
           <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 13 000 ₽</b></div>
           <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
         </div>
-        <div class="price-card">
+        <div class="price-card pop">
+          <span class="pop-tag">ПОПУЛЯРНО</span>
           <h3>Поддерживающая уборка</h3>
           <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Регулярная уборка для поддержания чистоты.</p>
           <div class="price-row"><span>1-комн. (35 м²)</span><b>от 4 000 ₽</b></div>
@@ -448,7 +499,7 @@
         </div>
       </div>
 
-      <h3 style="margin:36px 0 14px">Уборка после ремонта</h3>
+      <h3 style="margin:38px 0 16px">Уборка после ремонта</h3>
       <div class="price-grid">
         <div class="price-card">
           <div class="price-row"><span>1-комн. (35 м², без мебели)</span><b>от 7 000 ₽</b></div>
@@ -461,7 +512,7 @@
         </div>
       </div>
 
-      <h3 style="margin:36px 0 14px">Дополнительные услуги</h3>
+      <h3 style="margin:38px 0 16px">Дополнительные услуги</h3>
       <div class="price-grid">
         <div class="price-card">
           <div class="price-row"><span>Мойка окна 2-створч.</span><b>от 1 000 ₽</b></div>
@@ -493,18 +544,33 @@
           <div class="price-row"><span>Мойка натяжных потолков</span><b>от 150 ₽/м²</b></div>
         </div>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-top:14px">* Минимальная сумма заказа — 3 500 ₽. Цены ориентировочные и носят ознакомительный характер.</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:16px">* Минимальная сумма заказа — 3 500 ₽. Цены ориентировочные и носят ознакомительный характер.</p>
     </div>
   </section>
 
-  <section style="background:#fff">
+  <section id="why">
+    <div class="wrap">
+      <h2>Почему выбирают нас</h2>
+      <p class="sub">Мы отвечаем за результат и ценим ваше время и доверие.</p>
+      <div class="why-grid">
+        <div class="why"><div class="ico">✅</div><h3>Гарантия результата</h3><p>Не понравилось — бесплатно переделаем в тот же день.</p></div>
+        <div class="why"><div class="ico">🌿</div><h3>Эко-средства</h3><p>Безопасно для детей, животных и аллергиков.</p></div>
+        <div class="why"><div class="ico">💲</div><h3>Фиксированная цена</h3><p>Стоимость известна заранее — никаких доплат по факту.</p></div>
+        <div class="why"><div class="ico">⚡</div><h3>Быстрый выезд</h3><p>Приедем в удобное время, в том числе в день обращения.</p></div>
+        <div class="why"><div class="ico">👷</div><h3>Проверенная бригада</h3><p>Опытные клинеры со своим профессиональным оборудованием.</p></div>
+        <div class="why"><div class="ico">📄</div><h3>Договор и чек</h3><p>Работаем официально, с документами для частных лиц и компаний.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-2)">
     <div class="wrap">
       <h2>Как мы работаем</h2>
       <p class="sub">Три простых шага от заявки до результата.</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Оставляете заявку</h3><p style="color:var(--muted);font-size:14px">Через форму на сайте, в Telegram, MAX или по телефону.</p></div>
-        <div class="step"><div class="num">2</div><h3>Уточняем детали</h3><p style="color:var(--muted);font-size:14px">Менеджер перезвонит в течение 5–15 минут и озвучит цену.</p></div>
-        <div class="step"><div class="num">3</div><h3>Приезжаем на уборку в обозначенный день</h3><p style="color:var(--muted);font-size:14px">Со своим инвентарём. Делаем уборку. Если вы не местные либо не можете присутствовать на объекте (например, вы из другого города) — делаем фотоотчёт до и после уборки. Оплата после работы наличкой либо переводом.</p></div>
+        <div class="step"><div class="num">1</div><h3>Оставляете заявку</h3><p>Через форму на сайте, в Telegram, MAX или по телефону.</p></div>
+        <div class="step"><div class="num">2</div><h3>Уточняем детали</h3><p>Менеджер перезвонит в течение 5–15 минут и озвучит цену.</p></div>
+        <div class="step"><div class="num">3</div><h3>Приезжаем на уборку в обозначенный день</h3><p>Со своим инвентарём. Делаем уборку. Если вы не местные либо не можете присутствовать на объекте (например, вы из другого города) — делаем фотоотчёт до и после уборки. Оплата после работы наличкой либо переводом.</p></div>
       </div>
     </div>
   </section>
@@ -524,7 +590,7 @@
     </div>
   </section>
 
-  <section id="reviews" style="background:#fff">
+  <section id="reviews" style="background:var(--bg-2)">
     <div class="wrap">
       <h2>Отзывы о клининге</h2>
       <p class="sub">Оценка бесплатно • Ответ 5–15 минут • Работаем аккуратно • Фиксированная цена</p>
@@ -537,12 +603,12 @@
       </div>
 
       <div class="reviews">
-        <div class="review"><div class="who">Елена Смирнова</div><div class="src">2ГИС</div><p>Заказывала генеральную уборку перед выпиской из роддома. Квартира сияет! Очень вежливые девушки, всё отмыли, даже духовку. Рекомендую!</p></div>
-        <div class="review"><div class="who">Алексей Петров</div><div class="src">Авито</div><p>Отлично справились с послестроительной уборкой. Было очень много пыли, сейчас воздух чистый. Цену назвали сразу, без сюрпризов.</p></div>
-        <div class="review"><div class="who">Мария Волкова</div><div class="src">Авито</div><p>Регулярно заказываю поддерживающую уборку. Экономлю кучу времени. Нравится, что используют свои средства и технику.</p></div>
-        <div class="review"><div class="who">Дмитрий К.</div><div class="src">2ГИС</div><p>Отмыли окна на 5+, теперь столько света в квартире! Приехали вовремя, работали быстро и аккуратно. Буду обращаться ещё.</p></div>
-        <div class="review"><div class="who">Ольга Т.</div><div class="src">Авито</div><p>Заказывала уборку после ремонта в двушке. Всё отмыли, строительную пыль убрали полностью. Приятно, что цена не изменилась по ходу работы.</p></div>
-        <div class="review"><div class="who">Иван С.</div><div class="src">2ГИС</div><p>Химчистили диван после кота. Запах и шерсть ушли, ткань выглядит как новая. Отдельное спасибо за аккуратность.</p></div>
+        <div class="review"><div class="stars">★★★★★</div><div class="who">Елена Смирнова</div><div class="src">2ГИС</div><p>Заказывала генеральную уборку перед выпиской из роддома. Квартира сияет! Очень вежливые девушки, всё отмыли, даже духовку. Рекомендую!</p></div>
+        <div class="review"><div class="stars">★★★★★</div><div class="who">Алексей Петров</div><div class="src">Авито</div><p>Отлично справились с послестроительной уборкой. Было очень много пыли, сейчас воздух чистый. Цену назвали сразу, без сюрпризов.</p></div>
+        <div class="review"><div class="stars">★★★★★</div><div class="who">Мария Волкова</div><div class="src">Авито</div><p>Регулярно заказываю поддерживающую уборку. Экономлю кучу времени. Нравится, что используют свои средства и технику.</p></div>
+        <div class="review"><div class="stars">★★★★★</div><div class="who">Дмитрий К.</div><div class="src">2ГИС</div><p>Отмыли окна на 5+, теперь столько света в квартире! Приехали вовремя, работали быстро и аккуратно. Буду обращаться ещё.</p></div>
+        <div class="review"><div class="stars">★★★★★</div><div class="who">Ольга Т.</div><div class="src">Авито</div><p>Заказывала уборку после ремонта в двушке. Всё отмыли, строительную пыль убрали полностью. Приятно, что цена не изменилась по ходу работы.</p></div>
+        <div class="review"><div class="stars">★★★★★</div><div class="who">Иван С.</div><div class="src">2ГИС</div><p>Химчистили диван после кота. Запах и шерсть ушли, ткань выглядит как новая. Отдельное спасибо за аккуратность.</p></div>
       </div>
     </div>
   </section>
@@ -551,14 +617,14 @@
     <div class="wrap">
       <h2>Частые вопросы</h2>
       <p class="sub">Коротко о стоимости, сроках и оплате.</p>
-      <details open><summary>Сколько стоит уборка?</summary><p>Поддерживающая уборка 1-комнатной квартиры — от 3 500 ₽, генеральная — от 6 000 ₽, уборка после ремонта — от 7 000 ₽. Точная цена зависит от площади и состояния помещения. Минимальная сумма заказа — 3 500 ₽.</p></details>
-      <details><summary>Что входит в генеральную уборку?</summary><p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток, фасады кухонного гарнитура от свежих жировых отложений. Тщательная мойка полов. Уборка санузла: ванна, санузел (стена вокруг унитаза), раковина, краны. Дополнительно — кухонный гарнитур снаружи, внутри шкафов, холодильник, духовка, микроволновка, вытяжка, стены в ванной комнате.</p></details>
-      <details><summary>Как быстро вы отвечаете?</summary><p>Оценка стоимости и ответ менеджера — в течение 5–15 минут в рабочее время. Возможен срочный выезд в день обращения. Работаем ежедневно с 08:00 до 22:00.</p></details>
-      <details><summary>Нужно ли покупать химию и инвентарь?</summary><p>Нет, сотрудники приезжают со своей химией и инвентарём. Дополнительно оплачивается только доставка строительного пылесоса, стремянки, парогенератора.</p></details>
-      <details><summary>Работаете с ИП и ООО?</summary><p>Да. Предоставляем чеки, договор, акт и закрывающие документы.</p></details>
-      <details><summary>Как происходит оплата?</summary><p>После выполнения работы: наличными или безналом по счёту. Предоплата не требуется, стоимость фиксируем заранее.</p></details>
-      <details><summary>Можно ли убираться с домашними животными?</summary><p>Да, используем гипоаллергенные средства, безопасные для животных. Если в квартире есть животные, цена может быть увеличена из-за сложности уборки шерсти.</p></details>
-      <details><summary>Какие районы обслуживаете?</summary><p>Барнаул, Новоалтайск, пригород: Фирсово, Южный, Власиха, Гоньба.</p></details>
+      <details class="faq" open><summary>Сколько стоит уборка?</summary><p>Поддерживающая уборка 1-комнатной квартиры — от 3 500 ₽, генеральная — от 6 000 ₽, уборка после ремонта — от 7 000 ₽. Точная цена зависит от площади и состояния помещения. Минимальная сумма заказа — 3 500 ₽.</p></details>
+      <details class="faq"><summary>Что входит в генеральную уборку?</summary><p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток, фасады кухонного гарнитура от свежих жировых отложений. Тщательная мойка полов. Уборка санузла: ванна, санузел (стена вокруг унитаза), раковина, краны. Дополнительно — кухонный гарнитур снаружи, внутри шкафов, холодильник, духовка, микроволновка, вытяжка, стены в ванной комнате.</p></details>
+      <details class="faq"><summary>Как быстро вы отвечаете?</summary><p>Оценка стоимости и ответ менеджера — в течение 5–15 минут в рабочее время. Возможен срочный выезд в день обращения. Работаем ежедневно с 08:00 до 22:00.</p></details>
+      <details class="faq"><summary>Нужно ли покупать химию и инвентарь?</summary><p>Нет, сотрудники приезжают со своей химией и инвентарём. Дополнительно оплачивается только доставка строительного пылесоса, стремянки, парогенератора.</p></details>
+      <details class="faq"><summary>Работаете с ИП и ООО?</summary><p>Да. Предоставляем чеки, договор, акт и закрывающие документы.</p></details>
+      <details class="faq"><summary>Как происходит оплата?</summary><p>После выполнения работы: наличными или безналом по счёту. Предоплата не требуется, стоимость фиксируем заранее.</p></details>
+      <details class="faq"><summary>Можно ли убираться с домашними животными?</summary><p>Да, используем гипоаллергенные средства, безопасные для животных. Если в квартире есть животные, цена может быть увеличена из-за сложности уборки шерсти.</p></details>
+      <details class="faq"><summary>Какие районы обслуживаете?</summary><p>Барнаул, Новоалтайск, пригород: Фирсово, Южный, Власиха, Гоньба.</p></details>
     </div>
   </section>
 
@@ -711,7 +777,6 @@
     }
   }
 
-  // Enter — отправить, Shift+Enter — новая строка
   const chatInput = document.getElementById('chatInput');
   chatInput.addEventListener('keydown', (e) => {
     if(e.key === 'Enter' && !e.shiftKey){
@@ -733,7 +798,6 @@
     return id;
   }
 
-  // ====== АНАЛИТИКА ======
   function getUtm(){
     const p = new URLSearchParams(location.search);
     return {
@@ -767,12 +831,10 @@
 
   window.addEventListener('load', () => trackEvent('page_view'));
 
-  // Мобильное меню
   document.getElementById('burger').addEventListener('click', () => {
     document.getElementById('navLinks').classList.toggle('show');
   });
 
-  // ====== ФОРМА ЗАЯВКИ ======
   const leadForm = document.getElementById('leadForm');
   leadForm.addEventListener('submit', async (e) => {
     e.preventDefault();
