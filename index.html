@@ -50,11 +50,11 @@
   }
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;white-space:nowrap}
-  .logo-mark{
-    width:38px;height:38px;border-radius:12px;
-     background:none;  
-    display:grid;place-items:center;color:#fff;font-size:19px;
-  }
+ .logo-mark{
+  width:38px;height:38px;border-radius:12px;
+  background:none;
+  display:block;object-fit:contain;
+}
   .nav-links{display:flex;gap:24px;font-size:15px;color:var(--muted)}
   .nav-links a:hover{color:#fff}
   .nav-right{display:flex;align-items:center;gap:10px}
@@ -331,7 +331,8 @@
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">
-      <img src="images/logo.png" alt="Клининг на совесть" class="logo-mark" style="object-fit:contain;background:none;padding:0;">/span> Клининг на совесть
+      <img src="images/logo.png" alt="Клининг на совесть" class="logo-mark">
+      Клининг на совесть
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#services">Услуги</a>
