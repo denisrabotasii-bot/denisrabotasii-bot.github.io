@@ -152,41 +152,26 @@
   .price-row b{color:#7dd3fc;white-space:nowrap}
 
   /* Why us */
- .why-grid{
+.why-grid{
   display:grid;
   grid-template-columns:repeat(4, 1fr);
   gap:20px;
-  justify-items:stretch;
 }
 .why{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
 .why .ico{font-size:26px;margin-bottom:12px}
 .why h3{font-size:17px;margin-bottom:8px}
 .why p{font-size:14px;color:var(--muted)}
 
-/* Две нижние карточки по центру верхних 4 */
-.why-grid .why:nth-child(5){
-  grid-column: 1 / span 2;
-  justify-self: end;
-  width: 100%;
-  max-width: calc(50% - 10px);
-  margin-right: 10px;
-}
-.why-grid .why:nth-child(6){
-  grid-column: 3 / span 2;
-  justify-self: start;
-  width: 100%;
-  max-width: calc(50% - 10px);
-  margin-left: 10px;
-}
+/* 5-я карточка — во 2-ю колонку, 6-я — в 3-ю */
+.why-grid .why:nth-child(5){ grid-column: 2; }
+.why-grid .why:nth-child(6){ grid-column: 3; }
 
 /* Адаптив */
 @media(max-width:980px){
   .why-grid{ grid-template-columns:repeat(2, 1fr); }
   .why-grid .why:nth-child(5),
   .why-grid .why:nth-child(6){
-    grid-column: auto;
-    max-width: none;
-    margin: 0;
+    grid-column: auto;   /* на планшете — в общий поток */
   }
 }
 @media(max-width:640px){
