@@ -28,12 +28,12 @@ body{
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
 
-  /* Фон на весь сайт */
   background:
     linear-gradient(180deg, rgba(11,18,32,.88) 0%, rgba(11,18,32,.94) 60%, rgba(11,18,32,.98) 100%),
     url("images/hero-bg.jpg") center/cover no-repeat;
   background-attachment: fixed;
   background-color: var(--bg);
+  min-height: 100vh;
 }
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     color:var(--ink);background:var(--bg);line-height:1.55;
@@ -316,7 +316,7 @@ body{
     .nav-links{display:none}
     .nav-links.show{
       display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
-      background:var(--bg-2);padding:18px 22px;border-bottom:1px solid var(--line);gap:14px;
+      padding:18px 22px;border-bottom:1px solid var(--line);gap:14px;
       max-height:calc(100vh - 72px);
       overflow-y:auto;
       -webkit-overflow-scrolling:touch;
@@ -460,6 +460,7 @@ body.nav-open{
   50%{opacity:1}
 @media(max-width:980px){
   body{ background-attachment: scroll; }
+  section{ background: transparent !important; }
 }
 </style>
   <link rel="icon" type="image/png" href="favicon.jpg">
@@ -655,7 +656,7 @@ body.nav-open{
     </div>
   </section>
 
-<section id="prices" style="background:var(--bg-2)">
+<section id="prices">
   <div class="wrap">
     <h2>Прозрачные цены на клининг</h2>
     <p class="sub">Цены ориентировочные. Точную стоимость менеджер подтвердит после уточнения площади и состояния помещения.</p>
@@ -745,7 +746,7 @@ body.nav-open{
     </div>
   </section>
 
-  <section style="background:var(--bg-2)">
+  <section>
     <div class="wrap">
       <h2>Как мы работаем</h2>
       <p class="sub">Три простых шага от заявки до результата.</p>
@@ -794,7 +795,7 @@ body.nav-open{
   </div>
 </section>
 
-  <section id="reviews" style="background:var(--bg-2)">
+  <section id="reviews">
     <div class="wrap">
       <h2>Отзывы о клининге</h2>
       <p class="sub">Ответ 5–15 минут • Работаем аккуратно • Фиксированная цена</p>
