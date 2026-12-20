@@ -476,18 +476,17 @@ body.nav-open{
   .nav{
     height:64px;
   }
-  /* ===== Акция -15% ===== */
+/* ===== Акция -15% (бейдж под названием) ===== */
 .discount-badge{
-  position:absolute;
-  top:-13px;
-  right:18px;
+  display:inline-block;
+  margin:6px 0 10px;
   background:linear-gradient(135deg,#ef476f,#f78c6b);
   color:#fff;
   font-size:12px;
   font-weight:800;
-  padding:5px 12px;
+  padding:4px 11px;
   border-radius:999px;
-  box-shadow:0 6px 18px rgba(239,71,111,.45);
+  box-shadow:0 6px 18px rgba(239,71,111,.35);
   letter-spacing:.3px;
 }
 .price-card{ position:relative; }
@@ -501,7 +500,7 @@ body.nav-open{
   border:1px solid rgba(239,71,111,.45);
   border-radius:16px;
   padding:14px 18px;
-  margin:0 0 26px;
+  margin:0 0 34px;          /* отступ снизу до карточек */
   font-size:15px;
   color:#ffe4e6;
 }
@@ -727,27 +726,27 @@ body.nav-open{
         <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
       </div>
 
-      <div class="price-card pop">
-        <span class="pop-tag">ПОПУЛЯРНО</span>
-        <span class="discount-badge">-15% до 15.02</span>
-        <h3>Генеральная уборка</h3>
-        <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка квартиры или дома.</p>
-        <div class="price-row"><span>1-комн. (25–30 м²)</span><b>от 6 000 ₽</b></div>
-        <div class="price-row"><span>2-комн. (50 м²)</span><b>от 9 000 ₽</b></div>
-        <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 13 000 ₽</b></div>
-        <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
-      </div>
+     <div class="price-card pop">
+  <span class="pop-tag">ПОПУЛЯРНО</span>
+  <h3>Генеральная уборка</h3>
+  <span class="discount-badge">-15% до 15.02</span>
+  <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка квартиры или дома.</p>
+  <div class="price-row"><span>1-комн. (25–30 м²)</span><b>от 6 000 ₽</b></div>
+  <div class="price-row"><span>2-комн. (50 м²)</span><b>от 9 000 ₽</b></div>
+  <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 13 000 ₽</b></div>
+  <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
+</div>
 
-      <div class="price-card">
-        <h3>Уборка после ремонта</h3>
-        <span class="discount-badge">-15% до 15.02</span>
-        <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Удаление строительной пыли и следов ремонта.</p>
-        <div class="price-row"><span>1-комн. (35 м², без мебели)</span><b>от 7 000 ₽</b></div>
-        <div class="price-row"><span>2-комн. (50 м², без мебели)</span><b>от 10 000 ₽</b></div>
-        <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 14 000 ₽</b></div>
-        <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
-        <div class="price-row"><span>Мебель после ремонта</span><b>отдельно</b></div>
-      </div>
+     <div class="price-card">
+  <h3>Уборка после ремонта</h3>
+  <span class="discount-badge">-15% до 15.02</span>
+  <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Удаление строительной пыли и следов ремонта.</p>
+  <div class="price-row"><span>1-комн. (35 м², без мебели)</span><b>от 7 000 ₽</b></div>
+  <div class="price-row"><span>2-комн. (50 м², без мебели)</span><b>от 10 000 ₽</b></div>
+  <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 14 000 ₽</b></div>
+  <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
+  <div class="price-row"><span>Мебель после ремонта</span><b>отдельно</b></div>
+</div>
     </div>
 
       <h3 style="margin:38px 0 16px">Дополнительные услуги</h3>
