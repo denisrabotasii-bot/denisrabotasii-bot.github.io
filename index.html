@@ -413,8 +413,8 @@ body.nav-open{
 .xmas-tree{
   position:fixed;
   right:18px;
-  bottom:96px;          /* над кнопкой чата (чата = 22px, высота 62px → 96px) */
-  z-index:99;           /* под чатом (100) и кнопкой снега (101) */
+  bottom:150px;          /* подняли выше: кнопка Снег на 96px, чат на 22px */
+  z-index:99;
   width:120px;
   height:170px;
   pointer-events:none;
@@ -425,7 +425,7 @@ body.nav-open{
   filter:drop-shadow(0 0 10px rgba(255,207,107,.55));
 }
 @media(max-width:640px){
-  .xmas-tree{width:84px;height:120px;right:12px;bottom:84px}
+  .xmas-tree{width:84px;height:120px;right:12px;bottom:132px}
 }
 @media (prefers-reduced-motion: reduce){
   .xmas-tree .twinkle{animation:none}
