@@ -346,12 +346,12 @@ body.nav-open{
   touch-action:none;
 }
 /* ===== Новогодний декор ===== */
-/* ===== Гирлянда SVG ===== */
+/* ===== Гирлянда ===== */
 .garland{
   position:fixed;top:0;left:0;right:0;
-  height:60px;           /* высота SVG-полотна */
+  height:90px;
   z-index:60;
-  pointer-events:none;   /* не мешает кликам */
+  pointer-events:none;
   overflow:hidden;
 }
 .garland svg{
@@ -360,45 +360,72 @@ body.nav-open{
   display:block;
 }
 
-/* Лампочки */
-.bulb{
-  fill:#ffd166;
-  filter:drop-shadow(0 0 6px rgba(255,209,102,.9));
-  animation:bulbPulse 1.8s ease-in-out infinite;
+/* Патрон */
+.socket{
+  fill:#2b3448;
+  stroke:#0b1220;
+  stroke-width:1;
 }
-.bulb.b1{ animation-delay:0s;   fill:#ffd166; }
-.bulb.b2{ animation-delay:.15s; fill:#ef476f; }
-.bulb.b3{ animation-delay:.30s; fill:#06d6a0; }
-.bulb.b4{ animation-delay:.45s; fill:#118ab2; }
-.bulb.b5{ animation-delay:.60s; fill:#f78c6b; }
-.bulb.b6{ animation-delay:.75s; fill:#ffd166; }
-.bulb.b7{ animation-delay:.90s; fill:#ef476f; }
-.bulb.b8{ animation-delay:1.05s; fill:#06d6a0; }
-.bulb.b9{ animation-delay:1.20s; fill:#118ab2; }
-.bulb.b10{animation-delay:1.35s; fill:#f78c6b; }
-.bulb.b11{animation-delay:1.50s; fill:#ffd166; }
-.bulb.b12{animation-delay:1.65s; fill:#ef476f; }
+
+/* Лампочка — базово тёплая */
+.bulb{
+  fill:#ffcf6b;
+  filter:drop-shadow(0 0 6px rgba(255,207,107,.8));
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:bulbPulse 2.4s ease-in-out infinite;
+  animation-delay:var(--d,0s);
+}
 
 @keyframes bulbPulse{
-  0%, 100%{ opacity:.55; filter:drop-shadow(0 0 4px rgba(255,255,255,.4)); }
-  50%{      opacity:1;   filter:drop-shadow(0 0 10px currentColor); }
+  0%, 100%{
+    opacity:.75;
+    transform:scale(1);
+    filter:drop-shadow(0 0 4px rgba(255,207,107,.5));
+  }
+  50%{
+    opacity:1;
+    transform:scale(1.06);
+    filter:drop-shadow(0 0 12px rgba(255,207,107,1));
+  }
 }
 
-/* Отдельные цвета свечения через currentColor */
-.bulb.b1, .bulb.b6, .bulb.b11{ color:#ffd166; }
-.bulb.b2, .bulb.b7, .bulb.b12{ color:#ef476f; }
-.bulb.b3, .bulb.b8{ color:#06d6a0; }
-.bulb.b4, .bulb.b9{ color:#118ab2; }
-.bulb.b5, .bulb.b10{ color:#f78c6b; }
+/* Разные цвета — по желанию (сейчас все тёплые).
+   Если захочешь разноцветную — раскомментируй:
+.bulb.b2,.bulb.b6,.bulb.b10{ fill:#ff9f68; }
+.bulb.b3,.bulb.b7,.bulb.b11{ fill:#ffd166; }
+.bulb.b4,.bulb.b8,.bulb.b12{ fill:#ff7b7b; }
+*/
 
 @media(max-width:640px){
-  .garland{ height:42px; }
-  .bulb{ r: 5; }
+  .garland{ height:64px; }
 }
-
-/* Уважение к prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce){
   .bulb{ animation:none; opacity:1; }
+}
+/* ===== Снег на весь экран ===== */
+#snowCanvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:55;
+  display:block;
+}
+
+.snow-toggle{
+  position:fixed;right:22px;bottom:96px;z-index:101;
+  background:rgba(21,34,56,.85);color:#e2e8f0;
+  border:1px solid var(--line);border-radius:999px;
+  padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  backdrop-filter:blur(8px);
+}
+.snow-toggle:hover{background:rgba(21,34,56,1)}
+.snow-toggle.off{opacity:.55}
+
+@media(max-width:640px){
+  .snow-toggle{right:16px;bottom:84px;padding:8px 12px;font-size:12px}
 }
 </style>
   <link rel="icon" type="image/png" href="favicon.jpg">
@@ -406,28 +433,65 @@ body.nav-open{
 <body>
 
 <div class="garland" aria-hidden="true">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <!-- Провод -->
-    <path d="M0,10 Q150,45 300,12 T600,12 T900,12 T1200,10"
-          fill="none" stroke="#2a3a52" stroke-width="2"/>
-    <!-- Лампочки: 12 штук, координаты по кривой -->
-    <g id="garlandBulbs">
-      <circle cx="50"   cy="22" r="7" class="bulb b1"/>
-      <circle cx="150"  cy="34" r="7" class="bulb b2"/>
-      <circle cx="250"  cy="28" r="7" class="bulb b3"/>
-      <circle cx="350"  cy="18" r="7" class="bulb b4"/>
-      <circle cx="450"  cy="14" r="7" class="bulb b5"/>
-      <circle cx="550"  cy="14" r="7" class="bulb b6"/>
-      <circle cx="650"  cy="14" r="7" class="bulb b7"/>
-      <circle cx="750"  cy="14" r="7" class="bulb b8"/>
-      <circle cx="850"  cy="16" r="7" class="bulb b9"/>
-      <circle cx="950"  cy="24" r="7" class="bulb b10"/>
-      <circle cx="1050" cy="30" r="7" class="bulb b11"/>
-      <circle cx="1150" cy="20" r="7" class="bulb b12"/>
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Провод: провисающая дуга -->
+    <path d="M0,8 C240,70 480,70 720,8 C960,70 1200,70 1440,8"
+          fill="none" stroke="#1f2a3a" stroke-width="2.5"/>
+    <path d="M0,8 C240,70 480,70 720,8 C960,70 1200,70 1440,8"
+          fill="none" stroke="#3b4a63" stroke-width="1" stroke-dasharray="0"/>
+
+    <!-- Патроны + лампочки: 12 штук, висят под проводом -->
+    <!-- Координаты подобраны под дугу -->
+    <g class="bulb-wrap" style="--d:0s">
+      <rect x="54"  y="20" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="60" cy="34" rx="9" ry="11" class="bulb b1"/>
+    </g>
+    <g class="bulb-wrap" style="--d:.15s">
+      <rect x="174" y="35" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="180" cy="49" rx="9" ry="11" class="bulb b2"/>
+    </g>
+    <g class="bulb-wrap" style="--d:.30s">
+      <rect x="294" y="46" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="300" cy="60" rx="9" ry="11" class="bulb b3"/>
+    </g>
+    <g class="bulb-wrap" style="--d:.45s">
+      <rect x="414" y="52" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="420" cy="66" rx="9" ry="11" class="bulb b4"/>
+    </g>
+    <g class="bulb-wrap" style="--d:.60s">
+      <rect x="534" y="54" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="540" cy="68" rx="9" ry="11" class="bulb b5"/>
+    </g>
+    <g class="bulb-wrap" style="--d:.75s">
+      <rect x="654" y="52" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="660" cy="66" rx="9" ry="11" class="bulb b6"/>
+    </g>
+    <g class="bulb-wrap" style="--d:.90s">
+      <rect x="774" y="46" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="780" cy="60" rx="9" ry="11" class="bulb b7"/>
+    </g>
+    <g class="bulb-wrap" style="--d:1.05s">
+      <rect x="894" y="35" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="900" cy="49" rx="9" ry="11" class="bulb b8"/>
+    </g>
+    <g class="bulb-wrap" style="--d:1.20s">
+      <rect x="1014" y="20" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="1020" cy="34" rx="9" ry="11" class="bulb b9"/>
+    </g>
+    <g class="bulb-wrap" style="--d:1.35s">
+      <rect x="1134" y="35" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="1140" cy="49" rx="9" ry="11" class="bulb b10"/>
+    </g>
+    <g class="bulb-wrap" style="--d:1.50s">
+      <rect x="1254" y="46" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="1260" cy="60" rx="9" ry="11" class="bulb b11"/>
+    </g>
+    <g class="bulb-wrap" style="--d:1.65s">
+      <rect x="1374" y="52" width="12" height="8" rx="2" class="socket"/>
+      <ellipse cx="1380" cy="66" rx="9" ry="11" class="bulb b12"/>
     </g>
   </svg>
 </div>
-<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="snowToggle" class="snow-toggle" type="button" aria-label="Переключить снег">❄️ Снег</button>
 <header>
   <div class="wrap nav">
@@ -1026,9 +1090,10 @@ navLinks.querySelectorAll('a').forEach(link => {
       alert('Не удалось отправить заявку. Позвоните нам: 8 952 001-80-10.');
     }
   });
-  /* ===== Снежинки ===== */
+/* ===== Снежинки на весь экран ===== */
 (function(){
   const canvas = document.getElementById('snowCanvas');
+  if(!canvas) return;
   const ctx = canvas.getContext('2d');
   const toggle = document.getElementById('snowToggle');
   let flakes = [];
@@ -1036,82 +1101,102 @@ navLinks.querySelectorAll('a').forEach(link => {
   let rafId = null;
 
   function resize(){
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width  = Math.floor(window.innerWidth  * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width  = window.innerWidth  + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   function makeFlakes(){
-    const count = Math.min(140, Math.floor(window.innerWidth / 10));
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const count = Math.min(160, Math.max(40, Math.floor(w / 12)));
     flakes = Array.from({length: count}, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 2.2 + 0.8,
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.4 + 0.8,
       s: Math.random() * 0.6 + 0.3,
-      drift: Math.random() * 0.8 - 0.4,
-      alpha: Math.random() * 0.6 + 0.3
+      drift: Math.random() * 0.9 - 0.45,
+      alpha: Math.random() * 0.6 + 0.35,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: Math.random() * 0.02 + 0.01
     }));
   }
   makeFlakes();
-  window.addEventListener('resize', makeFlakes);
+
+  let lastResize = 0;
+  function onResize(){
+    const now = Date.now();
+    if(now - lastResize < 150) return;
+    lastResize = now;
+    resize();
+    makeFlakes();
+  }
+  window.addEventListener('resize', onResize);
 
   function draw(){
     if(!running) return;
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
     for(const f of flakes){
+      f.wobble += f.wobbleSpeed;
+      const x = f.x + Math.sin(f.wobble) * 0.6;
+
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
       ctx.fill();
+
       f.y += f.s;
       f.x += f.drift;
-      if(f.y > canvas.height + 5){
-        f.y = -5;
-        f.x = Math.random() * canvas.width;
-      }
-      if(f.x > canvas.width + 5) f.x = -5;
-      if(f.x < -5) f.x = canvas.width + 5;
+
+      if(f.y > h + 6){ f.y = -6; f.x = Math.random() * w; }
+      if(f.x > w + 6) f.x = -6;
+      if(f.x < -6)    f.x = w + 6;
     }
     rafId = requestAnimationFrame(draw);
   }
 
   function start(){
     if(running) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     running = true;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      running = false;
-      return;
-    }
     draw();
   }
   function stop(){
     running = false;
     if(rafId) cancelAnimationFrame(rafId);
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
-  // Состояние из localStorage (по умолчанию — включено)
   const saved = localStorage.getItem('snow_enabled');
   const enabled = saved === null ? true : saved === '1';
-  if(enabled){ start(); toggle.classList.remove('off'); }
-  else { stop(); toggle.classList.add('off'); }
+  if(enabled){ start(); toggle && toggle.classList.remove('off'); }
+  else { stop(); toggle && toggle.classList.add('off'); }
 
-  toggle.addEventListener('click', () => {
-    if(running){
-      stop();
-      toggle.classList.add('off');
-      localStorage.setItem('snow_enabled', '0');
-      trackEvent('snow_off');
-    } else {
-      start();
-      toggle.classList.remove('off');
-      localStorage.setItem('snow_enabled', '1');
-      trackEvent('snow_on');
-    }
-  });
+  if(toggle){
+    toggle.addEventListener('click', () => {
+      if(running){
+        stop();
+        toggle.classList.add('off');
+        localStorage.setItem('snow_enabled', '0');
+        if(typeof trackEvent === 'function') trackEvent('snow_off');
+      } else {
+        start();
+        toggle.classList.remove('off');
+        localStorage.setItem('snow_enabled', '1');
+        if(typeof trackEvent === 'function') trackEvent('snow_on');
+      }
+    });
+  }
 })();
 </script>
-
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<button id="snowToggle" class="snow-toggle" type="button" aria-label="Переключить снег">❄️ Снег</button>
 </body>
 </html>
