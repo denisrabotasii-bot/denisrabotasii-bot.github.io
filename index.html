@@ -22,7 +22,19 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+
+  /* Фон на весь сайт */
+  background:
+    linear-gradient(180deg, rgba(11,18,32,.88) 0%, rgba(11,18,32,.94) 60%, rgba(11,18,32,.98) 100%),
+    url("images/hero-bg.jpg") center/cover no-repeat;
+  background-attachment: fixed;
+  background-color: var(--bg);
+}
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     color:var(--ink);background:var(--bg);line-height:1.55;
     -webkit-font-smoothing:antialiased;
@@ -66,7 +78,11 @@
   .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer;color:#fff}
 
   /* Hero */
-  .hero{
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:90px 0 80px;
+}
   position:relative;overflow:hidden;padding:90px 0 80px;
   background:
     linear-gradient(180deg,rgba(11,18,32,.82) 0%,rgba(11,18,32,.92) 70%,var(--bg) 100%),
@@ -202,13 +218,17 @@
   details.faq p{margin-top:10px;font-size:14px;color:var(--muted)}
 
   /* CTA */
-  .cta{
-    background:
-      linear-gradient(135deg,rgba(14,165,233,.95),rgba(20,184,166,.95)),
-       url("images/hero-bg.jpg") center/cover no-repeat;
-    color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;
-    box-shadow:0 30px 70px rgba(14,165,233,.35);
-  }
+.cta{
+  background:linear-gradient(135deg,rgba(14,165,233,.95),rgba(20,184,166,.95));
+  color:#fff;
+  border-radius:28px;
+  padding:48px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:36px;
+  align-items:center;
+  box-shadow:0 30px 70px rgba(14,165,233,.35);
+}
   .cta h2{color:#fff}
   .cta p{opacity:.95;margin-bottom:0;font-size:16px}
   .form{display:grid;gap:12px}
@@ -438,6 +458,8 @@ body.nav-open{
 @keyframes treeTwinkle{
   0%,100%{opacity:.4}
   50%{opacity:1}
+@media(max-width:980px){
+  body{ background-attachment: scroll; }
 }
 </style>
   <link rel="icon" type="image/png" href="favicon.jpg">
