@@ -295,13 +295,13 @@
   @media(max-width:980px){
     .nav-links{display:none}
     .nav-links.show{
-  display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
-  background:var(--bg-2);padding:18px 22px;border-bottom:1px solid var(--line);gap:14px;
-  max-height:calc(100vh - 72px);
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;
-}
+      display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
+      background:var(--bg-2);padding:18px 22px;border-bottom:1px solid var(--line);gap:14px;
+      max-height:calc(100vh - 72px);
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;
+    }
     .burger{display:block}
     .nav-cta{display:none}
     .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
@@ -341,68 +341,51 @@ body{overflow-x:hidden}
   .msgr-btn{width:34px;height:34px;font-size:11px;border-radius:10px}
   .burger{display:block;font-size:24px;padding:4px}
 }
+
+/* === Блокировка прокрутки страницы, когда открыто мобильное меню === */
 body.nav-open{
   overflow:hidden;
   touch-action:none;
 }
-/* ===== Новогодний декор ===== */
+
 /* ===== Гирлянда ===== */
 .garland{
   position:fixed;top:0;left:0;right:0;
-  height:90px;
+  height:64px;
   z-index:60;
   pointer-events:none;
   overflow:hidden;
 }
-.garland svg{
-  width:100%;
-  height:100%;
-  display:block;
-}
-
-/* Патрон */
-.socket{
-  fill:#2b3448;
-  stroke:#0b1220;
-  stroke-width:1;
-}
-
-/* Лампочка — базово тёплая */
+.garland svg{width:100%;height:100%;display:block}
+.socket{fill:#2b3448;stroke:#0b1220;stroke-width:1}
 .bulb{
   fill:#ffcf6b;
   filter:drop-shadow(0 0 6px rgba(255,207,107,.8));
   transform-box:fill-box;
   transform-origin:center;
-  animation:bulbPulse 2.4s ease-in-out infinite;
+  animation:bulbPulse 2.2s ease-in-out infinite;
   animation-delay:var(--d,0s);
 }
-
 @keyframes bulbPulse{
-  0%, 100%{
-    opacity:.75;
-    transform:scale(1);
-    filter:drop-shadow(0 0 4px rgba(255,207,107,.5));
-  }
-  50%{
-    opacity:1;
-    transform:scale(1.06);
-    filter:drop-shadow(0 0 12px rgba(255,207,107,1));
-  }
+  0%, 100%{opacity:.55; transform:scale(1);   filter:drop-shadow(0 0 4px currentColor);}
+  50%{opacity:1;   transform:scale(1.08); filter:drop-shadow(0 0 14px currentColor);}
 }
+/* Разные цвета лампочек */
+.bulb.b1{fill:#ffcf6b; color:#ffcf6b}
+.bulb.b2{fill:#ef476f; color:#ef476f}
+.bulb.b3{fill:#06d6a0; color:#06d6a0}
+.bulb.b4{fill:#118ab2; color:#118ab2}
+.bulb.b5{fill:#f78c6b; color:#f78c6b}
+.bulb.b6{fill:#ffcf6b; color:#ffcf6b}
+.bulb.b7{fill:#ef476f; color:#ef476f}
+.bulb.b8{fill:#06d6a0; color:#06d6a0}
+.bulb.b9{fill:#118ab2; color:#118ab2}
+.bulb.b10{fill:#f78c6b; color:#f78c6b}
+.bulb.b11{fill:#ffcf6b; color:#ffcf6b}
+.bulb.b12{fill:#ef476f; color:#ef476f}
+@media(max-width:640px){ .garland{height:48px} }
+@media (prefers-reduced-motion: reduce){ .bulb{animation:none;opacity:1} }
 
-/* Разные цвета — по желанию (сейчас все тёплые).
-   Если захочешь разноцветную — раскомментируй:
-.bulb.b2,.bulb.b6,.bulb.b10{ fill:#ff9f68; }
-.bulb.b3,.bulb.b7,.bulb.b11{ fill:#ffd166; }
-.bulb.b4,.bulb.b8,.bulb.b12{ fill:#ff7b7b; }
-*/
-
-@media(max-width:640px){
-  .garland{ height:64px; }
-}
-@media (prefers-reduced-motion: reduce){
-  .bulb{ animation:none; opacity:1; }
-}
 /* ===== Снег на весь экран ===== */
 #snowCanvas{
   position:fixed;
@@ -413,7 +396,6 @@ body.nav-open{
   z-index:55;
   display:block;
 }
-
 .snow-toggle{
   position:fixed;right:22px;bottom:96px;z-index:101;
   background:rgba(21,34,56,.85);color:#e2e8f0;
@@ -423,76 +405,69 @@ body.nav-open{
 }
 .snow-toggle:hover{background:rgba(21,34,56,1)}
 .snow-toggle.off{opacity:.55}
-
 @media(max-width:640px){
   .snow-toggle{right:16px;bottom:84px;padding:8px 12px;font-size:12px}
+}
+
+/* ===== Ёлка над кнопкой чата ===== */
+.xmas-tree{
+  position:fixed;
+  right:18px;
+  bottom:96px;          /* над кнопкой чата (чата = 22px, высота 62px → 96px) */
+  z-index:99;           /* под чатом (100) и кнопкой снега (101) */
+  width:120px;
+  height:170px;
+  pointer-events:none;
+  user-select:none;
+}
+.xmas-tree svg{width:100%;height:100%;display:block;overflow:visible}
+.xmas-tree .tree-glow{
+  filter:drop-shadow(0 0 10px rgba(255,207,107,.55));
+}
+@media(max-width:640px){
+  .xmas-tree{width:84px;height:120px;right:12px;bottom:84px}
+}
+@media (prefers-reduced-motion: reduce){
+  .xmas-tree .twinkle{animation:none}
+}
+.xmas-tree .twinkle{ animation: treeTwinkle 1.8s ease-in-out infinite; }
+.xmas-tree .twinkle:nth-child(2){animation-delay:.3s}
+.xmas-tree .twinkle:nth-child(3){animation-delay:.6s}
+.xmas-tree .twinkle:nth-child(4){animation-delay:.9s}
+.xmas-tree .twinkle:nth-child(5){animation-delay:1.2s}
+@keyframes treeTwinkle{
+  0%,100%{opacity:.4}
+  50%{opacity:1}
 }
 </style>
   <link rel="icon" type="image/png" href="favicon.jpg">
 </head>
 <body>
 
+<!-- Гирлянда -->
 <div class="garland" aria-hidden="true">
-  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <!-- Провод: провисающая дуга -->
-    <path d="M0,8 C240,70 480,70 720,8 C960,70 1200,70 1440,8"
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Провод (дуга) -->
+    <path d="M0,6 C240,58 480,58 720,6 C960,58 1200,58 1440,6"
           fill="none" stroke="#1f2a3a" stroke-width="2.5"/>
-    <path d="M0,8 C240,70 480,70 720,8 C960,70 1200,70 1440,8"
-          fill="none" stroke="#3b4a63" stroke-width="1" stroke-dasharray="0"/>
-
-    <!-- Патроны + лампочки: 12 штук, висят под проводом -->
-    <!-- Координаты подобраны под дугу -->
-    <g class="bulb-wrap" style="--d:0s">
-      <rect x="54"  y="20" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="60" cy="34" rx="9" ry="11" class="bulb b1"/>
-    </g>
-    <g class="bulb-wrap" style="--d:.15s">
-      <rect x="174" y="35" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="180" cy="49" rx="9" ry="11" class="bulb b2"/>
-    </g>
-    <g class="bulb-wrap" style="--d:.30s">
-      <rect x="294" y="46" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="300" cy="60" rx="9" ry="11" class="bulb b3"/>
-    </g>
-    <g class="bulb-wrap" style="--d:.45s">
-      <rect x="414" y="52" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="420" cy="66" rx="9" ry="11" class="bulb b4"/>
-    </g>
-    <g class="bulb-wrap" style="--d:.60s">
-      <rect x="534" y="54" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="540" cy="68" rx="9" ry="11" class="bulb b5"/>
-    </g>
-    <g class="bulb-wrap" style="--d:.75s">
-      <rect x="654" y="52" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="660" cy="66" rx="9" ry="11" class="bulb b6"/>
-    </g>
-    <g class="bulb-wrap" style="--d:.90s">
-      <rect x="774" y="46" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="780" cy="60" rx="9" ry="11" class="bulb b7"/>
-    </g>
-    <g class="bulb-wrap" style="--d:1.05s">
-      <rect x="894" y="35" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="900" cy="49" rx="9" ry="11" class="bulb b8"/>
-    </g>
-    <g class="bulb-wrap" style="--d:1.20s">
-      <rect x="1014" y="20" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="1020" cy="34" rx="9" ry="11" class="bulb b9"/>
-    </g>
-    <g class="bulb-wrap" style="--d:1.35s">
-      <rect x="1134" y="35" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="1140" cy="49" rx="9" ry="11" class="bulb b10"/>
-    </g>
-    <g class="bulb-wrap" style="--d:1.50s">
-      <rect x="1254" y="46" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="1260" cy="60" rx="9" ry="11" class="bulb b11"/>
-    </g>
-    <g class="bulb-wrap" style="--d:1.65s">
-      <rect x="1374" y="52" width="12" height="8" rx="2" class="socket"/>
-      <ellipse cx="1380" cy="66" rx="9" ry="11" class="bulb b12"/>
+    <!-- Лампочки под проводом -->
+    <g>
+      <g><rect x="54"  y="16" width="12" height="8" rx="2" class="socket"/><ellipse cx="60"  cy="30" rx="9" ry="11" class="bulb b1"/></g>
+      <g><rect x="174" y="29" width="12" height="8" rx="2" class="socket"/><ellipse cx="180" cy="43" rx="9" ry="11" class="bulb b2"/></g>
+      <g><rect x="294" y="38" width="12" height="8" rx="2" class="socket"/><ellipse cx="300" cy="52" rx="9" ry="11" class="bulb b3"/></g>
+      <g><rect x="414" y="44" width="12" height="8" rx="2" class="socket"/><ellipse cx="420" cy="58" rx="9" ry="11" class="bulb b4"/></g>
+      <g><rect x="534" y="46" width="12" height="8" rx="2" class="socket"/><ellipse cx="540" cy="60" rx="9" ry="11" class="bulb b5"/></g>
+      <g><rect x="654" y="44" width="12" height="8" rx="2" class="socket"/><ellipse cx="660" cy="58" rx="9" ry="11" class="bulb b6"/></g>
+      <g><rect x="774" y="38" width="12" height="8" rx="2" class="socket"/><ellipse cx="780" cy="52" rx="9" ry="11" class="bulb b7"/></g>
+      <g><rect x="894" y="29" width="12" height="8" rx="2" class="socket"/><ellipse cx="900" cy="43" rx="9" ry="11" class="bulb b8"/></g>
+      <g><rect x="1014" y="16" width="12" height="8" rx="2" class="socket"/><ellipse cx="1020" cy="30" rx="9" ry="11" class="bulb b9"/></g>
+      <g><rect x="1134" y="29" width="12" height="8" rx="2" class="socket"/><ellipse cx="1140" cy="43" rx="9" ry="11" class="bulb b10"/></g>
+      <g><rect x="1254" y="38" width="12" height="8" rx="2" class="socket"/><ellipse cx="1260" cy="52" rx="9" ry="11" class="bulb b11"/></g>
+      <g><rect x="1374" y="44" width="12" height="8" rx="2" class="socket"/><ellipse cx="1380" cy="58" rx="9" ry="11" class="bulb b12"/></g>
     </g>
   </svg>
 </div>
-<button id="snowToggle" class="snow-toggle" type="button" aria-label="Переключить снег">❄️ Снег</button>
+
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">
@@ -905,6 +880,46 @@ body.nav-open{
   </div>
 </footer>
 
+<!-- Ёлка над кнопкой чата -->
+<div class="xmas-tree" aria-hidden="true">
+  <svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
+    <!-- Ствол -->
+    <rect x="56" y="125" width="8" height="20" rx="2" fill="#7c4a1e"/>
+    <!-- Ярусы ёлки -->
+    <polygon points="60,10 95,55 25,55" fill="#0f7a3b"/>
+    <polygon points="60,40 100,90 20,90" fill="#0c6a33"/>
+    <polygon points="60,75 105,125 15,125" fill="#0a5a2b"/>
+    <!-- Мишура -->
+    <path d="M25,55 Q60,70 95,55" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="3 4"/>
+    <path d="M20,90 Q60,105 100,90" fill="none" stroke="#ef476f" stroke-width="2.5" stroke-dasharray="3 4"/>
+    <path d="M15,125 Q60,140 105,125" fill="none" stroke="#06d6a0" stroke-width="2.5" stroke-dasharray="3 4"/>
+    <!-- Гирлянда (мигающие точки) -->
+    <g class="tree-glow">
+      <circle cx="60" cy="12" r="3.5" fill="#ffd166" class="twinkle"/>
+      <circle cx="42" cy="50" r="3"   fill="#ef476f" class="twinkle"/>
+      <circle cx="78" cy="50" r="3"   fill="#06d6a0" class="twinkle"/>
+      <circle cx="35" cy="85" r="3"   fill="#118ab2" class="twinkle"/>
+      <circle cx="60" cy="95" r="3.5" fill="#ffd166" class="twinkle"/>
+      <circle cx="85" cy="85" r="3"   fill="#ef476f" class="twinkle"/>
+      <circle cx="28" cy="120" r="3"  fill="#06d6a0" class="twinkle"/>
+      <circle cx="60" cy="128" r="3.5" fill="#ffd166" class="twinkle"/>
+      <circle cx="92" cy="120" r="3"  fill="#118ab2" class="twinkle"/>
+    </g>
+    <!-- Звезда -->
+    <polygon points="60,2 62,9 69,9 63.5,13 66,20 60,16 54,20 56.5,13 51,9 58,9" fill="#ffd166"/>
+    <!-- Подарки под ёлкой -->
+    <rect x="30" y="142" width="20" height="18" rx="2" fill="#ef476f"/>
+    <rect x="28" y="146" width="24" height="3" fill="#ffd166"/>
+    <rect x="37" y="142" width="6" height="18" fill="#ffd166"/>
+    <rect x="56" y="146" width="18" height="14" rx="2" fill="#06d6a0"/>
+    <rect x="54" y="149" width="22" height="3" fill="#ef476f"/>
+    <rect x="62" y="146" width="6" height="14" fill="#ef476f"/>
+    <rect x="80" y="144" width="16" height="16" rx="2" fill="#118ab2"/>
+    <rect x="78" y="147" width="20" height="3" fill="#ffd166"/>
+    <rect x="86" y="144" width="5" height="16" fill="#ffd166"/>
+  </svg>
+</div>
+
 <button class="chat-btn" id="chatBtn" onclick="toggleChat()" aria-label="Открыть чат">💬</button>
 
 <div class="chat-box" id="chatBox">
@@ -927,6 +942,11 @@ body.nav-open{
     <button onclick="sendChat()">➤</button>
   </div>
 </div>
+
+<!-- Кнопка снега -->
+<button id="snowToggle" class="snow-toggle" type="button" aria-label="Переключить снег">❄️ Снег</button>
+<!-- Canvas для снега -->
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 
 <script>
   const N8N_WEBHOOK = "https://avtomatizator22.ru/webhook/site-chat";
@@ -1038,28 +1058,23 @@ body.nav-open{
 
   window.addEventListener('load', () => trackEvent('page_view'));
 
+  /* ===== Меню (бургер) ===== */
   const burger = document.getElementById('burger');
-const navLinks = document.getElementById('navLinks');
+  const navLinks = document.getElementById('navLinks');
 
-burger.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('show');
-  document.body.classList.toggle('nav-open', isOpen);
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('show');
-    document.body.classList.remove('nav-open');
+  burger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('show');
+    document.body.classList.toggle('nav-open', isOpen);
   });
-});
 
-// Закрываем меню при клике по любой ссылке внутри него
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('show');
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+      document.body.classList.remove('nav-open');
+    });
   });
-});
 
+  /* ===== Форма заявки ===== */
   const leadForm = document.getElementById('leadForm');
   leadForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1090,113 +1105,113 @@ navLinks.querySelectorAll('a').forEach(link => {
       alert('Не удалось отправить заявку. Позвоните нам: 8 952 001-80-10.');
     }
   });
-/* ===== Снежинки на весь экран ===== */
-(function(){
-  const canvas = document.getElementById('snowCanvas');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const toggle = document.getElementById('snowToggle');
-  let flakes = [];
-  let running = false;
-  let rafId = null;
 
-  function resize(){
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width  = Math.floor(window.innerWidth  * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-    canvas.style.width  = window.innerWidth  + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
+  /* ===== Снег на весь экран ===== */
+  (function(){
+    const canvas = document.getElementById('snowCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const toggle = document.getElementById('snowToggle');
+    let flakes = [];
+    let running = false;
+    let rafId = null;
 
-  function makeFlakes(){
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const count = Math.min(160, Math.max(40, Math.floor(w / 12)));
-    flakes = Array.from({length: count}, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 2.4 + 0.8,
-      s: Math.random() * 0.6 + 0.3,
-      drift: Math.random() * 0.9 - 0.45,
-      alpha: Math.random() * 0.6 + 0.35,
-      wobble: Math.random() * Math.PI * 2,
-      wobbleSpeed: Math.random() * 0.02 + 0.01
-    }));
-  }
-  makeFlakes();
-
-  let lastResize = 0;
-  function onResize(){
-    const now = Date.now();
-    if(now - lastResize < 150) return;
-    lastResize = now;
-    resize();
-    makeFlakes();
-  }
-  window.addEventListener('resize', onResize);
-
-  function draw(){
-    if(!running) return;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    ctx.clearRect(0, 0, w, h);
-
-    for(const f of flakes){
-      f.wobble += f.wobbleSpeed;
-      const x = f.x + Math.sin(f.wobble) * 0.6;
-
-      ctx.beginPath();
-      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
-      ctx.fill();
-
-      f.y += f.s;
-      f.x += f.drift;
-
-      if(f.y > h + 6){ f.y = -6; f.x = Math.random() * w; }
-      if(f.x > w + 6) f.x = -6;
-      if(f.x < -6)    f.x = w + 6;
+    function resize(){
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width  = Math.floor(window.innerWidth  * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width  = window.innerWidth  + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    rafId = requestAnimationFrame(draw);
-  }
+    resize();
 
-  function start(){
-    if(running) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    running = true;
-    draw();
-  }
-  function stop(){
-    running = false;
-    if(rafId) cancelAnimationFrame(rafId);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
+    function makeFlakes(){
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const count = Math.min(160, Math.max(40, Math.floor(w / 12)));
+      flakes = Array.from({length: count}, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 0.8,
+        s: Math.random() * 0.6 + 0.3,
+        drift: Math.random() * 0.9 - 0.45,
+        alpha: Math.random() * 0.6 + 0.35,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: Math.random() * 0.02 + 0.01
+      }));
+    }
+    makeFlakes();
 
-  const saved = localStorage.getItem('snow_enabled');
-  const enabled = saved === null ? true : saved === '1';
-  if(enabled){ start(); toggle && toggle.classList.remove('off'); }
-  else { stop(); toggle && toggle.classList.add('off'); }
+    let lastResize = 0;
+    function onResize(){
+      const now = Date.now();
+      if(now - lastResize < 150) return;
+      lastResize = now;
+      resize();
+      makeFlakes();
+    }
+    window.addEventListener('resize', onResize);
 
-  if(toggle){
-    toggle.addEventListener('click', () => {
-      if(running){
-        stop();
-        toggle.classList.add('off');
-        localStorage.setItem('snow_enabled', '0');
-        if(typeof trackEvent === 'function') trackEvent('snow_off');
-      } else {
-        start();
-        toggle.classList.remove('off');
-        localStorage.setItem('snow_enabled', '1');
-        if(typeof trackEvent === 'function') trackEvent('snow_on');
+    function draw(){
+      if(!running) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for(const f of flakes){
+        f.wobble += f.wobbleSpeed;
+        const x = f.x + Math.sin(f.wobble) * 0.6;
+
+        ctx.beginPath();
+        ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+        ctx.fill();
+
+        f.y += f.s;
+        f.x += f.drift;
+
+        if(f.y > h + 6){ f.y = -6; f.x = Math.random() * w; }
+        if(f.x > w + 6) f.x = -6;
+        if(f.x < -6)    f.x = w + 6;
       }
-    });
-  }
-})();
+      rafId = requestAnimationFrame(draw);
+    }
+
+    function start(){
+      if(running) return;
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      running = true;
+      draw();
+    }
+    function stop(){
+      running = false;
+      if(rafId) cancelAnimationFrame(rafId);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    const saved = localStorage.getItem('snow_enabled');
+    const enabled = saved === null ? true : saved === '1';
+    if(enabled){ start(); toggle && toggle.classList.remove('off'); }
+    else { stop(); toggle && toggle.classList.add('off'); }
+
+    if(toggle){
+      toggle.addEventListener('click', () => {
+        if(running){
+          stop();
+          toggle.classList.add('off');
+          localStorage.setItem('snow_enabled', '0');
+          if(typeof trackEvent === 'function') trackEvent('snow_off');
+        } else {
+          start();
+          toggle.classList.remove('off');
+          localStorage.setItem('snow_enabled', '1');
+          if(typeof trackEvent === 'function') trackEvent('snow_on');
+        }
+      });
+    }
+  })();
 </script>
-<canvas id="snowCanvas" aria-hidden="true"></canvas>
-<button id="snowToggle" class="snow-toggle" type="button" aria-label="Переключить снег">❄️ Снег</button>
+
 </body>
 </html>
