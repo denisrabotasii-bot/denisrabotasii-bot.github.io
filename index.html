@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Клининг на совесть — уборка и химчистка в Барнауле</title>
 <meta name="description" content="Клининг на совесть: уборка квартир, коттеджей, предприятий, химчистка, уборка после ремонта. Барнаул и пригород. Ежедневно 08:00–22:00. Более 290 отзывов.">
+<meta name="theme-color" content="#0b1220">
+<link rel="preload" as="image" href="images/hero-bg.jpg" fetchpriority="high">
 <style>
   :root{
     --blue:#0ea5e9;
@@ -22,22 +24,18 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  color:var(--ink);
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-
-  background:
-    linear-gradient(180deg, rgba(11,18,32,.88) 0%, rgba(11,18,32,.94) 60%, rgba(11,18,32,.98) 100%),
-    url("images/hero-bg.jpg") center/cover no-repeat;
-  background-attachment: fixed;
-  background-color: var(--bg);
-  min-height: 100vh;
-}
+  body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    color:var(--ink);background:var(--bg);line-height:1.55;
+    color:var(--ink);
+    line-height:1.55;
     -webkit-font-smoothing:antialiased;
+    background:
+      linear-gradient(180deg, rgba(11,18,32,.88) 0%, rgba(11,18,32,.94) 60%, rgba(11,18,32,.98) 100%),
+      url("images/hero-bg.jpg") center/cover no-repeat;
+    background-attachment: fixed;
+    background-color: var(--bg);
+    min-height: 100vh;
+    overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -52,13 +50,9 @@ body{
     position:sticky;top:0;z-index:50;background:rgba(11,18,32,.85);
     backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px;max-width:100%}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;white-space:nowrap}
- .logo-mark{
-  width:38px;height:38px;border-radius:12px;
-  background:none;
-  display:block;object-fit:contain;
-}
+  .logo-mark{width:38px;height:38px;border-radius:12px;background:none;display:block;object-fit:contain}
   .nav-links{display:flex;gap:24px;font-size:15px;color:var(--muted)}
   .nav-links a:hover{color:#fff}
   .nav-right{display:flex;align-items:center;gap:10px}
@@ -78,18 +72,7 @@ body{
   .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer;color:#fff}
 
   /* Hero */
-.hero{
-  position:relative;
-  overflow:hidden;
-  padding:90px 0 80px;
-}
-  position:relative;overflow:hidden;padding:90px 0 80px;
-  background:
-    linear-gradient(180deg,rgba(11,18,32,.82) 0%,rgba(11,18,32,.92) 70%,var(--bg) 100%),
-    radial-gradient(900px 500px at 85% 10%,rgba(20,184,166,.28),transparent 60%),
-    radial-gradient(700px 400px at 0% 0%,rgba(14,165,233,.25),transparent 60%),
-    url("images/hero-bg.jpg") center/cover no-repeat;
-}
+  .hero{position:relative;overflow:hidden;padding:90px 0 80px}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
   .badge{
     display:inline-flex;align-items:center;gap:8px;
@@ -115,12 +98,10 @@ body{
   .btn-ghost:hover{background:rgba(255,255,255,.12)}
   .btn-tg{background:#229ED9;color:#fff}
   .btn-max{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff}
-
   .hero-stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
   .hero-stats div{display:flex;flex-direction:column}
   .hero-stats b{font-size:26px;color:#fff;line-height:1.1}
   .hero-stats span{font-size:13px;color:var(--muted)}
-
   .hero-social{
     display:inline-flex;align-items:center;gap:8px;margin-top:22px;flex-wrap:wrap;
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;
@@ -128,7 +109,6 @@ body{
   }
   .hero-social b{color:#fff}
   .hero-social a{color:#7dd3fc;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-
   .hero-card{
     background:rgba(21,34,56,.82);backdrop-filter:blur(14px);
     border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px;
@@ -139,7 +119,6 @@ body{
   .quick-list{display:grid;gap:10px;margin-top:6px}
   .quick-list div{display:flex;justify-content:space-between;font-size:14px;padding:12px 14px;background:rgba(255,255,255,.05);border-radius:12px}
   .quick-list b{color:#7dd3fc}
-  
 
   /* Services */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
@@ -162,7 +141,7 @@ body{
 
   /* Prices */
   .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
-  .price-card{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .price-card{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
   .price-card.pop{border:2px solid var(--blue);position:relative;box-shadow:0 0 0 4px rgba(14,165,233,.12)}
   .pop-tag{
     position:absolute;top:-13px;left:26px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
@@ -219,17 +198,17 @@ body{
   details.faq p{margin-top:10px;font-size:14px;color:var(--muted)}
 
   /* CTA */
-.cta{
-  background:linear-gradient(135deg,rgba(14,165,233,.95),rgba(20,184,166,.95));
-  color:#fff;
-  border-radius:28px;
-  padding:48px;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:36px;
-  align-items:center;
-  box-shadow:0 30px 70px rgba(14,165,233,.35);
-}
+  .cta{
+    background:linear-gradient(135deg,rgba(14,165,233,.95),rgba(20,184,166,.95));
+    color:#fff;
+    border-radius:28px;
+    padding:48px;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:36px;
+    align-items:center;
+    box-shadow:0 30px 70px rgba(14,165,233,.35);
+  }
   .cta h2{color:#fff}
   .cta p{opacity:.95;margin-bottom:0;font-size:16px}
   .form{display:grid;gap:12px}
@@ -313,6 +292,32 @@ body{
   .chat-msgr{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e8f0;background:#fff}
   .chat-msgr a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:700;color:#fff}
 
+  /* Плавающая CTA на мобильных */
+  .mobile-cta{
+    display:none;
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:98;
+    background:rgba(11,18,32,.92);
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(10px);
+    padding:8px 12px;
+    gap:8px;
+  }
+  .mobile-cta a, .mobile-cta button{
+    flex:1;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:11px 8px;border-radius:12px;font-weight:700;font-size:14px;
+    color:#fff;border:none;cursor:pointer;
+  }
+  .mobile-cta .m-call{background:linear-gradient(135deg,var(--blue),var(--teal))}
+  .mobile-cta .m-chat{background:#229ED9}
+  @media(max-width:640px){
+    .mobile-cta{display:flex}
+    .chat-btn{bottom:84px}
+    .chat-box{bottom:140px}
+  }
+
   @media(max-width:980px){
     .nav-links{display:none}
     .nav-links.show{
@@ -328,200 +333,242 @@ body{
     .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
     .ba-grid,.reviews{grid-template-columns:1fr 1fr}
     .cta{padding:32px}
+    body{ background-attachment: scroll; }
+    section{ background: transparent !important; }
   }
   @media(max-width:640px){
     .ba-grid,.reviews{grid-template-columns:1fr}
   }
   .prices-3{grid-template-columns:repeat(3,1fr)}
-.prices-2{grid-template-columns:repeat(2,1fr);max-width:760px;margin:20px auto 0}
-@media(max-width:980px){
-  .prices-3{grid-template-columns:1fr 1fr}
-  .prices-2{grid-template-columns:1fr 1fr;max-width:100%}
-}
-@media(max-width:640px){
-  .prices-3,.prices-2{grid-template-columns:1fr;max-width:100%}
-}
+  .prices-2{grid-template-columns:repeat(2,1fr);max-width:760px;margin:20px auto 0}
+  @media(max-width:980px){
+    .prices-3{grid-template-columns:1fr 1fr}
+    .prices-2{grid-template-columns:1fr 1fr;max-width:100%}
+  }
+  @media(max-width:640px){
+    .prices-3,.prices-2{grid-template-columns:1fr;max-width:100%}
+  }
   .ba-grid-cols{
-  grid-template-columns:repeat(3,1fr);
-  grid-template-rows:repeat(2,auto);
-  grid-auto-flow:column;
-}
-@media(max-width:980px){
-  .ba-grid-cols{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-flow:row}
-}
-@media(max-width:640px){
-  .ba-grid-cols{grid-template-columns:1fr}
-}
-body{overflow-x:hidden}
-.nav{max-width:100%}
-@media(max-width:640px){
-  .nav{gap:8px;height:64px}
-  .logo{font-size:15px;gap:8px;white-space:normal;min-width:0}
-  .logo-mark{width:34px;height:34px;font-size:16px}
-  .nav-messengers{gap:6px}
-  .msgr-btn{width:34px;height:34px;font-size:11px;border-radius:10px}
-  .burger{display:block;font-size:24px;padding:4px}
-}
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(2,auto);
+    grid-auto-flow:column;
+  }
+  @media(max-width:980px){
+    .ba-grid-cols{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-flow:row}
+  }
+  @media(max-width:640px){
+    .ba-grid-cols{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .nav{gap:8px;height:64px}
+    .logo{font-size:15px;gap:8px;white-space:normal;min-width:0}
+    .logo-mark{width:34px;height:34px;font-size:16px}
+    .nav-messengers{gap:6px}
+    .msgr-btn{width:34px;height:34px;font-size:11px;border-radius:10px}
+    .burger{display:block;font-size:24px;padding:4px}
+  }
 
-/* === Блокировка прокрутки страницы, когда открыто мобильное меню === */
-body.nav-open{
-  overflow:hidden;
-  touch-action:none;
-}
+  /* === Блокировка прокрутки страницы, когда открыто мобильное меню === */
+  body.nav-open{
+    overflow:hidden;
+    touch-action:none;
+  }
 
-/* ===== Гирлянда ===== */
-.garland{
-  position:fixed;top:0;left:0;right:0;
-  height:64px;
-  z-index:60;
-  pointer-events:none;
-  overflow:hidden;
-}
-.garland svg{width:100%;height:100%;display:block}
-.socket{fill:#2b3448;stroke:#0b1220;stroke-width:1}
-.bulb{
-  fill:#ffcf6b;
-  filter:drop-shadow(0 0 6px rgba(255,207,107,.8));
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:bulbPulse 2.2s ease-in-out infinite;
-  animation-delay:var(--d,0s);
-}
-@keyframes bulbPulse{
-  0%, 100%{opacity:.55; transform:scale(1);   filter:drop-shadow(0 0 4px currentColor);}
-  50%{opacity:1;   transform:scale(1.08); filter:drop-shadow(0 0 14px currentColor);}
-}
-/* Разные цвета лампочек */
-.bulb.b1{fill:#ffcf6b; color:#ffcf6b}
-.bulb.b2{fill:#ef476f; color:#ef476f}
-.bulb.b3{fill:#06d6a0; color:#06d6a0}
-.bulb.b4{fill:#118ab2; color:#118ab2}
-.bulb.b5{fill:#f78c6b; color:#f78c6b}
-.bulb.b6{fill:#ffcf6b; color:#ffcf6b}
-.bulb.b7{fill:#ef476f; color:#ef476f}
-.bulb.b8{fill:#06d6a0; color:#06d6a0}
-.bulb.b9{fill:#118ab2; color:#118ab2}
-.bulb.b10{fill:#f78c6b; color:#f78c6b}
-.bulb.b11{fill:#ffcf6b; color:#ffcf6b}
-.bulb.b12{fill:#ef476f; color:#ef476f}
-@media(max-width:640px){ .garland{height:48px} }
-@media (prefers-reduced-motion: reduce){ .bulb{animation:none;opacity:1} }
-
-/* ===== Снег на весь экран ===== */
-#snowCanvas{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100vh;
-  pointer-events:none;
-  z-index:55;
-  display:block;
-}
-.snow-toggle{
-  position:fixed;right:22px;bottom:96px;z-index:101;
-  background:rgba(21,34,56,.85);color:#e2e8f0;
-  border:1px solid var(--line);border-radius:999px;
-  padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;
-  backdrop-filter:blur(8px);
-}
-.snow-toggle:hover{background:rgba(21,34,56,1)}
-.snow-toggle.off{opacity:.55}
-@media(max-width:640px){
-  .snow-toggle{right:16px;bottom:84px;padding:8px 12px;font-size:12px}
-}
-
-/* ===== Ёлка над кнопкой чата ===== */
-.xmas-tree{
-  position:fixed;
-  right:18px;
-  bottom:150px;          /* подняли выше: кнопка Снег на 96px, чат на 22px */
-  z-index:99;
-  width:120px;
-  height:170px;
-  pointer-events:none;
-  user-select:none;
-}
-.xmas-tree svg{width:100%;height:100%;display:block;overflow:visible}
-.xmas-tree .tree-glow{
-  filter:drop-shadow(0 0 10px rgba(255,207,107,.55));
-}
-@media(max-width:640px){
-  .xmas-tree{width:84px;height:120px;right:12px;bottom:132px}
-}
-@media (prefers-reduced-motion: reduce){
-  .xmas-tree .twinkle{animation:none}
-}
-.xmas-tree .twinkle{ animation: treeTwinkle 1.8s ease-in-out infinite; }
-.xmas-tree .twinkle:nth-child(2){animation-delay:.3s}
-.xmas-tree .twinkle:nth-child(3){animation-delay:.6s}
-.xmas-tree .twinkle:nth-child(4){animation-delay:.9s}
-.xmas-tree .twinkle:nth-child(5){animation-delay:1.2s}
-@keyframes treeTwinkle{
-  0%,100%{opacity:.4}
-  50%{opacity:1}
-@media(max-width:980px){
-  body{ background-attachment: scroll; }
-  section{ background: transparent !important; }
-}
-  /* Гирлянда на мобильных — ниже и не перекрывает логотип */
-@media(max-width:640px){
+  /* ===== Гирлянда ===== */
   .garland{
-    height:38px;
-    top:-2px;
-  }
-  /* Поднимаем шапку чуть ниже гирлянды */
-  header{
-    padding-top:28px;
-  }
-  .nav{
+    position:fixed;top:0;left:0;right:0;
     height:64px;
+    z-index:60;
+    pointer-events:none;
+    overflow:hidden;
   }
-/* ===== Акция -15% (бейдж под названием) ===== */
-.discount-badge{
-  display:inline-block;
-  margin:6px 0 10px;
-  background:linear-gradient(135deg,#ef476f,#f78c6b);
-  color:#fff;
-  font-size:12px;
-  font-weight:800;
-  padding:4px 11px;
-  border-radius:999px;
-  box-shadow:0 6px 18px rgba(239,71,111,.35);
-  letter-spacing:.3px;
-}
-.price-card{ position:relative; }
+  .garland svg{width:100%;height:100%;display:block}
+  .socket{fill:#2b3448;stroke:#0b1220;stroke-width:1}
+  .bulb{
+    fill:#ffcf6b;
+    filter:drop-shadow(0 0 6px rgba(255,207,107,.8));
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:bulbPulse 2.2s ease-in-out infinite;
+    animation-delay:var(--d,0s);
+  }
+  @keyframes bulbPulse{
+    0%, 100%{opacity:.55; transform:scale(1);   filter:drop-shadow(0 0 4px currentColor);}
+    50%{opacity:1;   transform:scale(1.08); filter:drop-shadow(0 0 14px currentColor);}
+  }
+  .bulb.b1{fill:#ffcf6b; color:#ffcf6b}
+  .bulb.b2{fill:#ef476f; color:#ef476f}
+  .bulb.b3{fill:#06d6a0; color:#06d6a0}
+  .bulb.b4{fill:#118ab2; color:#118ab2}
+  .bulb.b5{fill:#f78c6b; color:#f78c6b}
+  .bulb.b6{fill:#ffcf6b; color:#ffcf6b}
+  .bulb.b7{fill:#ef476f; color:#ef476f}
+  .bulb.b8{fill:#06d6a0; color:#06d6a0}
+  .bulb.b9{fill:#118ab2; color:#118ab2}
+  .bulb.b10{fill:#f78c6b; color:#f78c6b}
+  .bulb.b11{fill:#ffcf6b; color:#ffcf6b}
+  .bulb.b12{fill:#ef476f; color:#ef476f}
+  @media(max-width:640px){ .garland{height:48px} }
+  @media (prefers-reduced-motion: reduce){ .bulb{animation:none;opacity:1} }
 
-.promo-banner{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  background:linear-gradient(135deg,rgba(239,71,111,.18),rgba(247,140,107,.18));
-  border:1px solid rgba(239,71,111,.45);
-  border-radius:16px;
-  padding:14px 18px;
-  margin:0 0 34px;          /* отступ снизу до карточек */
-  font-size:15px;
-  color:#ffe4e6;
-}
-.promo-banner b{ color:#fff; }
-.promo-banner .promo-ico{
-  font-size:22px;
-  line-height:1;
-}
-}
+  /* ===== Снег на весь экран ===== */
+  #snowCanvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    pointer-events:none;
+    z-index:55;
+    display:block;
+  }
+  .snow-toggle{
+    position:fixed;right:22px;bottom:96px;z-index:101;
+    background:rgba(21,34,56,.85);color:#e2e8f0;
+    border:1px solid var(--line);border-radius:999px;
+    padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;
+    backdrop-filter:blur(8px);
+  }
+  .snow-toggle:hover{background:rgba(21,34,56,1)}
+  .snow-toggle.off{opacity:.55}
+  @media(max-width:640px){
+    .snow-toggle{right:16px;bottom:84px;padding:8px 12px;font-size:12px}
+  }
+
+  /* ===== Ёлка над кнопкой чата ===== */
+  .xmas-tree{
+    position:fixed;
+    right:18px;
+    bottom:150px;
+    z-index:99;
+    width:120px;
+    height:170px;
+    pointer-events:none;
+    user-select:none;
+  }
+  .xmas-tree svg{width:100%;height:100%;display:block;overflow:visible}
+  .xmas-tree .tree-glow{ filter:drop-shadow(0 0 10px rgba(255,207,107,.55)); }
+  @media(max-width:640px){
+    .xmas-tree{width:84px;height:120px;right:12px;bottom:132px}
+  }
+  @media (prefers-reduced-motion: reduce){ .xmas-tree .twinkle{animation:none} }
+  .xmas-tree .twinkle{ animation: treeTwinkle 1.8s ease-in-out infinite; }
+  .xmas-tree .twinkle:nth-child(2){animation-delay:.3s}
+  .xmas-tree .twinkle:nth-child(3){animation-delay:.6s}
+  .xmas-tree .twinkle:nth-child(4){animation-delay:.9s}
+  .xmas-tree .twinkle:nth-child(5){animation-delay:1.2s}
+  @keyframes treeTwinkle{
+    0%,100%{opacity:.4}
+    50%{opacity:1}
+  }
+
+  /* ===== Акция -15% ===== */
+  .discount-badge{
+    display:inline-block;
+    margin:6px 0 10px;
+    background:linear-gradient(135deg,#ef476f,#f78c6b);
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+    padding:4px 11px;
+    border-radius:999px;
+    box-shadow:0 6px 18px rgba(239,71,111,.35);
+    letter-spacing:.3px;
+  }
+  .promo-banner{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    background:linear-gradient(135deg,rgba(239,71,111,.18),rgba(247,140,107,.18));
+    border:1px solid rgba(239,71,111,.45);
+    border-radius:16px;
+    padding:14px 18px;
+    margin:0 0 42px;
+    font-size:15px;
+    color:#ffe4e6;
+  }
+  .promo-banner b{ color:#fff; }
+  .promo-banner .promo-ico{ font-size:22px; line-height:1; }
 </style>
   <link rel="icon" type="image/png" href="favicon.jpg">
+
+<!-- Schema.org: LocalBusiness + FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Клининг на совесть",
+  "image": "https://klining-barnaul.ru/images/logo.png.jpg",
+  "telephone": "+7-952-001-80-10",
+  "priceRange": "от 3 500 ₽",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Барнаул",
+    "addressRegion": "Алтайский край",
+    "addressCountry": "RU"
+  },
+  "areaServed": ["Барнаул", "Новоалтайск", "пригород"],
+  "openingHours": "Mo-Su 08:00-22:00",
+  "url": "https://klining-barnaul.ru/",
+  "sameAs": [
+    "https://www.avito.ru/barnaul/predlozheniya_uslug/klining_generalnaya_uborka_posle_remonta_3380829044",
+    "https://2gis.ru/barnaul/inside/563585608585753/firm/70000001082447125"
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "290"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Сколько стоит уборка?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Поддерживающая уборка 1-комнатной квартиры — от 3 500 ₽, генеральная — от 6 000 ₽, уборка после ремонта — от 7 000 ₽. Точная цена зависит от площади и состояния помещения. Минимальная сумма заказа — 3 500 ₽."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Есть ли скидки или акции?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да! До 15 февраля действует скидка 15% на «Генеральную уборку» и «Уборку после ремонта». Скидка суммируется с комплексными услугами — точную сумму менеджер рассчитает индивидуально."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что входит в генеральную уборку?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток, фасады кухонного гарнитура от свежих жировых отложений. Тщательная мойка полов. Уборка санузла: ванна, санузел, раковина, краны. Дополнительно — кухонный гарнитур снаружи, внутри шкафов, холодильник, духовка, микроволновка, вытяжка, стены в ванной комнате."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как быстро вы отвечаете?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Оценка стоимости и ответ менеджера — в течение 5–15 минут в рабочее время. Возможен срочный выезд в день обращения. Работаем ежедневно с 08:00 до 22:00."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <!-- Гирлянда -->
 <div class="garland" aria-hidden="true">
   <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <!-- Провод (дуга) -->
     <path d="M0,6 C240,58 480,58 720,6 C960,58 1200,58 1440,6"
           fill="none" stroke="#1f2a3a" stroke-width="2.5"/>
-    <!-- Лампочки под проводом -->
     <g>
       <g><rect x="54"  y="16" width="12" height="8" rx="2" class="socket"/><ellipse cx="60"  cy="30" rx="9" ry="11" class="bulb b1"/></g>
       <g><rect x="174" y="29" width="12" height="8" rx="2" class="socket"/><ellipse cx="180" cy="43" rx="9" ry="11" class="bulb b2"/></g>
@@ -542,7 +589,7 @@ body.nav-open{
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">
-      <img src="images/logo.png.jpg" alt="Клининг на совесть" class="logo-mark">
+      <img src="images/logo.png.jpg" alt="Клининг на совесть" class="logo-mark" loading="lazy">
       Клининг на совесть
     </a>
     <nav class="nav-links" id="navLinks">
@@ -557,7 +604,7 @@ body.nav-open{
     <div class="nav-right">
       <div class="nav-messengers">
        <a class="msgr-btn msgr-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" title="Telegram-бот" onclick="trackEvent('click_telegram')">TG</a>
-<a class="msgr-btn msgr-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" title="MAX-бот" onclick="trackEvent('click_max')">MAX</a>
+       <a class="msgr-btn msgr-max" href="https://max.ru/se1000001868_bot" target="_blank" rel="noopener" title="MAX-бот" onclick="trackEvent('click_max')">MAX</a>
       </div>
       <a class="nav-cta" href="tel:+79520018010" onclick="trackEvent('click_phone')">8 952 001-80-10</a>
       <button class="burger" id="burger" aria-label="Меню">☰</button>
@@ -601,8 +648,8 @@ body.nav-open{
           <div><span>Мойка окон (2-створч., с 2 сторон)</span><b>от 1 000 ₽</b></div>
         </div>
         <p style="margin-top:12px;font-size:13px;color:#fca5a5">
-  🎁 До 15 февраля — скидка 15% на генеральную уборку и уборку после ремонта.
-</p>
+          🎁 До 15 февраля — скидка 15% на генеральную уборку и уборку после ремонта.
+        </p>
         <p style="margin-top:16px;font-size:13px;color:#94a3b8">Минимальная сумма заказа — 3 500 ₽</p>
       </div>
     </div>
@@ -712,9 +759,9 @@ body.nav-open{
     <h2>Прозрачные цены на клининг</h2>
     <p class="sub">Цены ориентировочные. Точную стоимость менеджер подтвердит после уточнения площади и состояния помещения.</p>
     <div class="promo-banner">
-  <span class="promo-ico">🎁</span>
-  <span><b>Новогодняя акция:</b> скидка <b>15%</b> на «Генеральную уборку» и «Уборку после ремонта» до <b>15 февраля</b>. Скидка суммируется с комплексными услугами — уточните у менеджера.</span>
-</div>
+      <span class="promo-ico">🎁</span>
+      <span><b>Новогодняя акция:</b> скидка <b>15%</b> на «Генеральную уборку» и «Уборку после ремонта» до <b>15 февраля</b>. Скидка суммируется с комплексными услугами — уточните у менеджера.</span>
+    </div>
 
     <div class="price-grid prices-3">
       <div class="price-card">
@@ -726,67 +773,69 @@ body.nav-open{
         <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
       </div>
 
-     <div class="price-card pop">
-  <span class="pop-tag">ПОПУЛЯРНО</span>
-  <h3>Генеральная уборка</h3>
-  <span class="discount-badge">-15% до 15.02</span>
-  <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка квартиры или дома.</p>
-  <div class="price-row"><span>1-комн. (25–30 м²)</span><b>от 6 000 ₽</b></div>
-  <div class="price-row"><span>2-комн. (50 м²)</span><b>от 9 000 ₽</b></div>
-  <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 13 000 ₽</b></div>
-  <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
-</div>
+      <div class="price-card pop">
+        <span class="pop-tag">ПОПУЛЯРНО</span>
+        <h3>Генеральная уборка</h3>
+        <span class="discount-badge">-15% до 15.02</span>
+        <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка квартиры или дома.</p>
+        <div class="price-row"><span>1-комн. (25–30 м²)</span><b>от 6 000 ₽</b></div>
+        <div class="price-row"><span>2-комн. (50 м²)</span><b>от 9 000 ₽</b></div>
+        <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 13 000 ₽</b></div>
+        <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
+      </div>
 
-     <div class="price-card">
-  <h3>Уборка после ремонта</h3>
-  <span class="discount-badge">-15% до 15.02</span>
-  <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Удаление строительной пыли и следов ремонта.</p>
-  <div class="price-row"><span>1-комн. (35 м², без мебели)</span><b>от 7 000 ₽</b></div>
-  <div class="price-row"><span>2-комн. (50 м², без мебели)</span><b>от 10 000 ₽</b></div>
-  <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 14 000 ₽</b></div>
-  <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
-  <div class="price-row"><span>Мебель после ремонта</span><b>отдельно</b></div>
-</div>
+      <div class="price-card">
+        <h3>Уборка после ремонта</h3>
+        <span class="discount-badge">-15% до 15.02</span>
+        <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Удаление строительной пыли и следов ремонта.</p>
+        <div class="price-row"><span>1-комн. (35 м², без мебели)</span><b>от 7 000 ₽</b></div>
+        <div class="price-row"><span>2-комн. (50 м², без мебели)</span><b>от 10 000 ₽</b></div>
+        <div class="price-row"><span>3-комн. (70–100 м²)</span><b>от 14 000 ₽</b></div>
+        <div class="price-row"><span>Свыше 100 м²</span><b>индивидуально</b></div>
+        <div class="price-row"><span>Мебель после ремонта</span><b>отдельно</b></div>
+      </div>
     </div>
 
-      <h3 style="margin:38px 0 16px">Дополнительные услуги</h3>
+    <h3 style="margin:38px 0 16px; text-align:center;">Дополнительные услуги</h3>
 
-<div class="price-grid prices-3">
-  <div class="price-card">
-    <div class="price-row"><span>Мойка окна 2-створч.</span><b>от 1 000 ₽</b></div>
-    <div class="price-row"><span>Мойка окна 3-створч.</span><b>от 1 500 ₽</b></div>
-    <div class="price-row"><span>Балконный проём с окном</span><b>1 500 ₽</b></div>
-    <div class="price-row"><span>Панорамные окна</span><b>от 600 ₽/м²</b></div>
-  </div>
-  <div class="price-card">
-    <div class="price-row"><span>Мойка холодильника</span><b>от 1 000 ₽</b></div>
-    <div class="price-row"><span>Мойка духовки</span><b>от 1 000 ₽</b></div>
-    <div class="price-row"><span>Мойка микроволновки</span><b>от 400 ₽</b></div>
-    <div class="price-row"><span>Мойка вытяжки</span><b>от 500 ₽</b></div>
-  </div>
-  <div class="price-card">
-    <div class="price-row"><span>Обезжирить гарнитур снаружи</span><b>от 3 000 ₽</b></div>
-    <div class="price-row"><span>Обезжирить снаружи и внутри</span><b>от 4 500 ₽</b></div>
-    <div class="price-row"><span>Мойка стен в ванной</span><b>от 2 500 ₽</b></div>
-    <div class="price-row"><span>Мойка душевой кабины</span><b>от 1 000 ₽</b></div>
-  </div>
-</div>
+    <div class="price-grid prices-3">
+      <div class="price-card">
+        <div class="price-row"><span>Мойка окна 2-створч.</span><b>от 1 000 ₽</b></div>
+        <div class="price-row"><span>Мойка окна 3-створч.</span><b>от 1 500 ₽</b></div>
+        <div class="price-row"><span>Балконный проём с окном</span><b>1 500 ₽</b></div>
+        <div class="price-row"><span>Панорамные окна</span><b>от 600 ₽/м²</b></div>
+      </div>
+      <div class="price-card">
+        <div class="price-row"><span>Мойка холодильника</span><b>от 1 000 ₽</b></div>
+        <div class="price-row"><span>Мойка духовки</span><b>от 1 000 ₽</b></div>
+        <div class="price-row"><span>Мойка микроволновки</span><b>от 400 ₽</b></div>
+        <div class="price-row"><span>Мойка вытяжки</span><b>от 500 ₽</b></div>
+      </div>
+      <div class="price-card">
+        <div class="price-row"><span>Обезжирить гарнитур снаружи</span><b>от 3 000 ₽</b></div>
+        <div class="price-row"><span>Обезжирить снаружи и внутри</span><b>от 4 500 ₽</b></div>
+        <div class="price-row"><span>Мойка стен в ванной</span><b>от 2 500 ₽</b></div>
+        <div class="price-row"><span>Мойка душевой кабины</span><b>от 1 000 ₽</b></div>
+      </div>
+    </div>
 
-<div class="price-grid prices-2">
-  <div class="price-card">
-    <div class="price-row"><span>Стирка штор (с навешиванием)</span><b>от 1 500 ₽</b></div>
-    <div class="price-row"><span>Глажка белья</span><b>от 1 200 ₽/час</b></div>
-    <div class="price-row"><span>Мойка посуды</span><b>1 200 ₽/час</b></div>
-    <div class="price-row"><span>Стирка белья (загрузка)</span><b>500 ₽</b></div>
-  </div>
-  <div class="price-card">
-    <div class="price-row"><span>Уборка за питомцем</span><b>от 500 ₽</b></div>
-    <div class="price-row"><span>Забрать/привезти ключи</span><b>от 500 ₽</b></div>
-    <div class="price-row"><span>Мойка натяжных потолков</span><b>от 150 ₽/м²</b></div>
-  </div>
-</div>
+    <div class="price-grid prices-2">
+      <div class="price-card">
+        <div class="price-row"><span>Стирка штор (с навешиванием)</span><b>от 1 500 ₽</b></div>
+        <div class="price-row"><span>Глажка белья</span><b>от 1 200 ₽/час</b></div>
+        <div class="price-row"><span>Мойка посуды</span><b>1 200 ₽/час</b></div>
+        <div class="price-row"><span>Стирка белья (загрузка)</span><b>500 ₽</b></div>
+      </div>
+      <div class="price-card">
+        <div class="price-row"><span>Уборка за питомцем</span><b>от 500 ₽</b></div>
+        <div class="price-row"><span>Забрать/привезти ключи</span><b>от 500 ₽</b></div>
+        <div class="price-row"><span>Мойка натяжных потолков</span><b>от 150 ₽/м²</b></div>
+      </div>
+    </div>
 
-<p style="font-size:13px;color:var(--muted);margin:16px auto 0;max-width:760px;text-align:center;">* Минимальная сумма заказа — 3 500 ₽. Цены ориентировочные и носят ознакомительный характер.</p>
+    <p style="font-size:13px;color:var(--muted);margin:16px auto 0;max-width:760px;text-align:center;">* Минимальная сумма заказа — 3 500 ₽. Цены ориентировочные и носят ознакомительный характер.</p>
+  </div>
+</section>
 
   <section id="why">
     <div class="wrap">
@@ -806,29 +855,30 @@ body.nav-open{
   <section>
     <div class="wrap">
       <h2>Как мы работаем</h2>
-      <p class="sub">Три простых шага от заявки до результата.</p>
-     <div class="steps">
-  <div class="step">
-    <div class="num">1</div>
-    <h3>Оставляете заявку</h3>
-    <p>Через форму на сайте, в Telegram, MAX или по телефону.</p>
-  </div>
-  <div class="step">
-    <div class="num">2</div>
-    <h3>Уточняем детали</h3>
-    <p>Менеджер перезвонит в течение 5–15 минут и озвучит цену.</p>
-  </div>
-  <div class="step">
-    <div class="num">3</div>
-    <h3>Приезжаем на уборку в обозначенный день</h3>
-    <p>Приезжаем в назначенное время со своим профессиональным оборудованием и химией. Выполняем уборку по согласованному объёму работ. Если вы находитесь в другом городе или не можете присутствовать лично — предоставляем подробный фотоотчёт «до и после».</p>
-  </div>
-  <div class="step">
-    <div class="num">4</div>
-    <h3>Оплата после приёмки</h3>
-    <p>Оплата производится после приёмки результата: наличными или переводом. Предоплата не требуется, стоимость фиксируем заранее.</p>
-  </div>
-</div>
+      <p class="sub">Четыре простых шага от заявки до результата.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Оставляете заявку</h3>
+          <p>Через форму на сайте, в Telegram, MAX или по телефону.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Уточняем детали</h3>
+          <p>Менеджер перезвонит в течение 5–15 минут и озвучит цену.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Приезжаем на уборку в обозначенный день</h3>
+          <p>Приезжаем в назначенное время со своим профессиональным оборудованием и химией. Выполняем уборку по согласованному объёму работ. Если вы находитесь в другом городе или не можете присутствовать лично — предоставляем подробный фотоотчёт «до и после».</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>Оплата после приёмки</h3>
+          <p>Оплата производится после приёмки результата: наличными или переводом. Предоплата не требуется, стоимость фиксируем заранее.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
 <section id="works">
@@ -837,27 +887,27 @@ body.nav-open{
     <p class="sub">Реальные примеры нашей работы.</p>
     <div class="ba-grid ba-grid-cols">
       <div class="ba">
-        <img src="images/before-sofa.jpg.webp" alt="Диван до химчистки" style="width:100%;height:170px;object-fit:cover;display:block;">
+        <img src="images/before-sofa.jpg.webp" alt="Диван до химчистки" loading="lazy" style="width:100%;height:170px;object-fit:cover;display:block;">
         <div class="cap">Диван до химчистки</div>
       </div>
       <div class="ba">
-        <img src="images/after-sofa.jpg.webp" alt="Диван после химчистки" style="width:100%;height:170px;object-fit:cover;display:block;">
+        <img src="images/after-sofa.jpg.webp" alt="Диван после химчистки" loading="lazy" style="width:100%;height:170px;object-fit:cover;display:block;">
         <div class="cap">Диван после химчистки</div>
       </div>
       <div class="ba">
-        <img src="images/before-bath.jpg.webp" alt="Ванная до уборки" style="width:100%;height:170px;object-fit:cover;display:block;">
+        <img src="images/before-bath.jpg.webp" alt="Ванная до уборки" loading="lazy" style="width:100%;height:170px;object-fit:cover;display:block;">
         <div class="cap">Ванная до уборки</div>
       </div>
       <div class="ba">
-        <img src="images/after-bath.jpg.webp" alt="Ванная после уборки" style="width:100%;height:170px;object-fit:cover;display:block;">
+        <img src="images/after-bath.jpg.webp" alt="Ванная после уборки" loading="lazy" style="width:100%;height:170px;object-fit:cover;display:block;">
         <div class="cap">Ванная после уборки</div>
       </div>
       <div class="ba">
-        <img src="images/before-window.jpg.webp" alt="Окно до мойки" style="width:100%;height:170px;object-fit:cover;display:block;">
+        <img src="images/before-window.jpg.webp" alt="Окно до мойки" loading="lazy" style="width:100%;height:170px;object-fit:cover;display:block;">
         <div class="cap">Окно до мойки</div>
       </div>
       <div class="ba">
-        <img src="images/after-window.jpg.webp" alt="Окно после мойки" style="width:100%;height:170px;object-fit:cover;display:block;">
+        <img src="images/after-window.jpg.webp" alt="Окно после мойки" loading="lazy" style="width:100%;height:170px;object-fit:cover;display:block;">
         <div class="cap">Окно после мойки</div>
       </div>
     </div>
@@ -892,10 +942,10 @@ body.nav-open{
       <h2>Частые вопросы</h2>
       <p class="sub">Коротко о стоимости, сроках и оплате.</p>
       <details class="faq" open><summary>Сколько стоит уборка?</summary><p>Поддерживающая уборка 1-комнатной квартиры — от 3 500 ₽, генеральная — от 6 000 ₽, уборка после ремонта — от 7 000 ₽. Точная цена зависит от площади и состояния помещения. Минимальная сумма заказа — 3 500 ₽.</p></details>
-     <details class="faq">
-  <summary>Есть ли скидки или акции?</summary>
-  <p>Да! До 15 февраля действует скидка 15% на «Генеральную уборку» и «Уборку после ремонта». Скидка суммируется с комплексными услугами (например, уборка + мойка окон) — точную сумму менеджер рассчитает индивидуально.</p>
-</details>
+      <details class="faq">
+        <summary>Есть ли скидки или акции?</summary>
+        <p>Да! До 15 февраля действует скидка 15% на «Генеральную уборку» и «Уборку после ремонта». Скидка суммируется с комплексными услугами (например, уборка + мойка окон) — точную сумму менеджер рассчитает индивидуально.</p>
+      </details>
       <details class="faq"><summary>Что входит в генеральную уборку?</summary><p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток, фасады кухонного гарнитура от свежих жировых отложений. Тщательная мойка полов. Уборка санузла: ванна, санузел (стена вокруг унитаза), раковина, краны. Дополнительно — кухонный гарнитур снаружи, внутри шкафов, холодильник, духовка, микроволновка, вытяжка, стены в ванной комнате.</p></details>
       <details class="faq"><summary>Как быстро вы отвечаете?</summary><p>Оценка стоимости и ответ менеджера — в течение 5–15 минут в рабочее время. Возможен срочный выезд в день обращения. Работаем ежедневно с 08:00 до 22:00.</p></details>
       <details class="faq"><summary>Нужно ли покупать химию и инвентарь?</summary><p>Нет, сотрудники приезжают со своей химией и инвентарём. Дополнительно оплачивается только доставка строительного пылесоса, стремянки, парогенератора.</p></details>
@@ -976,20 +1026,22 @@ body.nav-open{
   </div>
 </footer>
 
+<!-- Плавающая CTA на мобильных -->
+<div class="mobile-cta" aria-label="Быстрые действия">
+  <a class="m-call" href="tel:+79520018010" onclick="trackEvent('click_phone')">📞 Позвонить</a>
+  <button class="m-chat" onclick="openChat()">💬 Чат</button>
+</div>
+
 <!-- Ёлка над кнопкой чата -->
 <div class="xmas-tree" aria-hidden="true">
   <svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
-    <!-- Ствол -->
     <rect x="56" y="125" width="8" height="20" rx="2" fill="#7c4a1e"/>
-    <!-- Ярусы ёлки -->
     <polygon points="60,10 95,55 25,55" fill="#0f7a3b"/>
     <polygon points="60,40 100,90 20,90" fill="#0c6a33"/>
     <polygon points="60,75 105,125 15,125" fill="#0a5a2b"/>
-    <!-- Мишура -->
     <path d="M25,55 Q60,70 95,55" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="3 4"/>
     <path d="M20,90 Q60,105 100,90" fill="none" stroke="#ef476f" stroke-width="2.5" stroke-dasharray="3 4"/>
     <path d="M15,125 Q60,140 105,125" fill="none" stroke="#06d6a0" stroke-width="2.5" stroke-dasharray="3 4"/>
-    <!-- Гирлянда (мигающие точки) -->
     <g class="tree-glow">
       <circle cx="60" cy="12" r="3.5" fill="#ffd166" class="twinkle"/>
       <circle cx="42" cy="50" r="3"   fill="#ef476f" class="twinkle"/>
@@ -1001,9 +1053,7 @@ body.nav-open{
       <circle cx="60" cy="128" r="3.5" fill="#ffd166" class="twinkle"/>
       <circle cx="92" cy="120" r="3"  fill="#118ab2" class="twinkle"/>
     </g>
-    <!-- Звезда -->
     <polygon points="60,2 62,9 69,9 63.5,13 66,20 60,16 54,20 56.5,13 51,9 58,9" fill="#ffd166"/>
-    <!-- Подарки под ёлкой -->
     <rect x="30" y="142" width="20" height="18" rx="2" fill="#ef476f"/>
     <rect x="28" y="146" width="24" height="3" fill="#ffd166"/>
     <rect x="37" y="142" width="6" height="18" fill="#ffd166"/>
@@ -1027,7 +1077,7 @@ body.nav-open{
     <button class="chat-close" onclick="closeChat()" aria-label="Закрыть чат">×</button>
   </div>
   <div class="chat-log" id="chatLog">
-    <div class="msg bot">Здравствуйте! 🎄 С наступающим Новым годом! Я — бот-помощник компании «Клининг на совесть». Помогу рассчитать предварительную стоимость уборки и собрать заявку. Подскажите, пожалуйста, чем могу помочь? 😊</div>
+    <div class="msg bot">Здравствуйте! Напишите, какая уборка нужна и площадь — рассчитаем стоимость.</div>
   </div>
   <div class="chat-msgr">
     <a class="btn-tg" href="https://t.me/klining_na_sovesty_bot" target="_blank" rel="noopener" onclick="trackEvent('click_telegram')">Telegram</a>
