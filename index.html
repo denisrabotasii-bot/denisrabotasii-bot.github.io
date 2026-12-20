@@ -295,9 +295,13 @@
   @media(max-width:980px){
     .nav-links{display:none}
     .nav-links.show{
-      display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
-      background:var(--bg-2);padding:18px 22px;border-bottom:1px solid var(--line);gap:14px;
-    }
+  display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
+  background:var(--bg-2);padding:18px 22px;border-bottom:1px solid var(--line);gap:14px;
+  max-height:calc(100vh - 72px);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
     .burger{display:block}
     .nav-cta{display:none}
     .hero-grid,.cta,.foot-grid{grid-template-columns:1fr}
@@ -337,11 +341,94 @@ body{overflow-x:hidden}
   .msgr-btn{width:34px;height:34px;font-size:11px;border-radius:10px}
   .burger{display:block;font-size:24px;padding:4px}
 }
+body.nav-open{
+  overflow:hidden;
+  touch-action:none;
+}
+/* ===== Новогодний декор ===== */
+/* ===== Гирлянда SVG ===== */
+.garland{
+  position:fixed;top:0;left:0;right:0;
+  height:60px;           /* высота SVG-полотна */
+  z-index:60;
+  pointer-events:none;   /* не мешает кликам */
+  overflow:hidden;
+}
+.garland svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* Лампочки */
+.bulb{
+  fill:#ffd166;
+  filter:drop-shadow(0 0 6px rgba(255,209,102,.9));
+  animation:bulbPulse 1.8s ease-in-out infinite;
+}
+.bulb.b1{ animation-delay:0s;   fill:#ffd166; }
+.bulb.b2{ animation-delay:.15s; fill:#ef476f; }
+.bulb.b3{ animation-delay:.30s; fill:#06d6a0; }
+.bulb.b4{ animation-delay:.45s; fill:#118ab2; }
+.bulb.b5{ animation-delay:.60s; fill:#f78c6b; }
+.bulb.b6{ animation-delay:.75s; fill:#ffd166; }
+.bulb.b7{ animation-delay:.90s; fill:#ef476f; }
+.bulb.b8{ animation-delay:1.05s; fill:#06d6a0; }
+.bulb.b9{ animation-delay:1.20s; fill:#118ab2; }
+.bulb.b10{animation-delay:1.35s; fill:#f78c6b; }
+.bulb.b11{animation-delay:1.50s; fill:#ffd166; }
+.bulb.b12{animation-delay:1.65s; fill:#ef476f; }
+
+@keyframes bulbPulse{
+  0%, 100%{ opacity:.55; filter:drop-shadow(0 0 4px rgba(255,255,255,.4)); }
+  50%{      opacity:1;   filter:drop-shadow(0 0 10px currentColor); }
+}
+
+/* Отдельные цвета свечения через currentColor */
+.bulb.b1, .bulb.b6, .bulb.b11{ color:#ffd166; }
+.bulb.b2, .bulb.b7, .bulb.b12{ color:#ef476f; }
+.bulb.b3, .bulb.b8{ color:#06d6a0; }
+.bulb.b4, .bulb.b9{ color:#118ab2; }
+.bulb.b5, .bulb.b10{ color:#f78c6b; }
+
+@media(max-width:640px){
+  .garland{ height:42px; }
+  .bulb{ r: 5; }
+}
+
+/* Уважение к prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  .bulb{ animation:none; opacity:1; }
+}
 </style>
   <link rel="icon" type="image/png" href="favicon.jpg">
 </head>
 <body>
 
+<div class="garland" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Провод -->
+    <path d="M0,10 Q150,45 300,12 T600,12 T900,12 T1200,10"
+          fill="none" stroke="#2a3a52" stroke-width="2"/>
+    <!-- Лампочки: 12 штук, координаты по кривой -->
+    <g id="garlandBulbs">
+      <circle cx="50"   cy="22" r="7" class="bulb b1"/>
+      <circle cx="150"  cy="34" r="7" class="bulb b2"/>
+      <circle cx="250"  cy="28" r="7" class="bulb b3"/>
+      <circle cx="350"  cy="18" r="7" class="bulb b4"/>
+      <circle cx="450"  cy="14" r="7" class="bulb b5"/>
+      <circle cx="550"  cy="14" r="7" class="bulb b6"/>
+      <circle cx="650"  cy="14" r="7" class="bulb b7"/>
+      <circle cx="750"  cy="14" r="7" class="bulb b8"/>
+      <circle cx="850"  cy="16" r="7" class="bulb b9"/>
+      <circle cx="950"  cy="24" r="7" class="bulb b10"/>
+      <circle cx="1050" cy="30" r="7" class="bulb b11"/>
+      <circle cx="1150" cy="20" r="7" class="bulb b12"/>
+    </g>
+  </svg>
+</div>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<button id="snowToggle" class="snow-toggle" type="button" aria-label="Переключить снег">❄️ Снег</button>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">
@@ -887,9 +974,27 @@ body{overflow-x:hidden}
 
   window.addEventListener('load', () => trackEvent('page_view'));
 
-  document.getElementById('burger').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('show');
+  const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+
+burger.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('show');
+  document.body.classList.toggle('nav-open', isOpen);
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('show');
+    document.body.classList.remove('nav-open');
   });
+});
+
+// Закрываем меню при клике по любой ссылке внутри него
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('show');
+  });
+});
 
   const leadForm = document.getElementById('leadForm');
   leadForm.addEventListener('submit', async (e) => {
@@ -921,6 +1026,91 @@ body{overflow-x:hidden}
       alert('Не удалось отправить заявку. Позвоните нам: 8 952 001-80-10.');
     }
   });
+  /* ===== Снежинки ===== */
+(function(){
+  const canvas = document.getElementById('snowCanvas');
+  const ctx = canvas.getContext('2d');
+  const toggle = document.getElementById('snowToggle');
+  let flakes = [];
+  let running = false;
+  let rafId = null;
+
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function makeFlakes(){
+    const count = Math.min(140, Math.floor(window.innerWidth / 10));
+    flakes = Array.from({length: count}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.2 + 0.8,
+      s: Math.random() * 0.6 + 0.3,
+      drift: Math.random() * 0.8 - 0.4,
+      alpha: Math.random() * 0.6 + 0.3
+    }));
+  }
+  makeFlakes();
+  window.addEventListener('resize', makeFlakes);
+
+  function draw(){
+    if(!running) return;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(const f of flakes){
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+      ctx.fill();
+      f.y += f.s;
+      f.x += f.drift;
+      if(f.y > canvas.height + 5){
+        f.y = -5;
+        f.x = Math.random() * canvas.width;
+      }
+      if(f.x > canvas.width + 5) f.x = -5;
+      if(f.x < -5) f.x = canvas.width + 5;
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function start(){
+    if(running) return;
+    running = true;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      running = false;
+      return;
+    }
+    draw();
+  }
+  function stop(){
+    running = false;
+    if(rafId) cancelAnimationFrame(rafId);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+
+  // Состояние из localStorage (по умолчанию — включено)
+  const saved = localStorage.getItem('snow_enabled');
+  const enabled = saved === null ? true : saved === '1';
+  if(enabled){ start(); toggle.classList.remove('off'); }
+  else { stop(); toggle.classList.add('off'); }
+
+  toggle.addEventListener('click', () => {
+    if(running){
+      stop();
+      toggle.classList.add('off');
+      localStorage.setItem('snow_enabled', '0');
+      trackEvent('snow_off');
+    } else {
+      start();
+      toggle.classList.remove('off');
+      localStorage.setItem('snow_enabled', '1');
+      trackEvent('snow_on');
+    }
+  });
+})();
 </script>
 
 </body>
