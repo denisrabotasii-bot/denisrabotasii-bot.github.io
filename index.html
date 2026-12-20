@@ -139,6 +139,7 @@ body{
   .quick-list{display:grid;gap:10px;margin-top:6px}
   .quick-list div{display:flex;justify-content:space-between;font-size:14px;padding:12px 14px;background:rgba(255,255,255,.05);border-radius:12px}
   .quick-list b{color:#7dd3fc}
+  
 
   /* Services */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
@@ -462,6 +463,54 @@ body.nav-open{
   body{ background-attachment: scroll; }
   section{ background: transparent !important; }
 }
+  /* Гирлянда на мобильных — ниже и не перекрывает логотип */
+@media(max-width:640px){
+  .garland{
+    height:38px;
+    top:-2px;
+  }
+  /* Поднимаем шапку чуть ниже гирлянды */
+  header{
+    padding-top:28px;
+  }
+  .nav{
+    height:64px;
+  }
+  /* ===== Акция -15% ===== */
+.discount-badge{
+  position:absolute;
+  top:-13px;
+  right:18px;
+  background:linear-gradient(135deg,#ef476f,#f78c6b);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  padding:5px 12px;
+  border-radius:999px;
+  box-shadow:0 6px 18px rgba(239,71,111,.45);
+  letter-spacing:.3px;
+}
+.price-card{ position:relative; }
+
+.promo-banner{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:linear-gradient(135deg,rgba(239,71,111,.18),rgba(247,140,107,.18));
+  border:1px solid rgba(239,71,111,.45);
+  border-radius:16px;
+  padding:14px 18px;
+  margin:0 0 26px;
+  font-size:15px;
+  color:#ffe4e6;
+}
+.promo-banner b{ color:#fff; }
+.promo-banner .promo-ico{
+  font-size:22px;
+  line-height:1;
+}
+}
 </style>
   <link rel="icon" type="image/png" href="favicon.jpg">
 </head>
@@ -552,6 +601,9 @@ body.nav-open{
           <div><span>Уборка после ремонта (1-комн.)</span><b>от 7 000 ₽</b></div>
           <div><span>Мойка окон (2-створч., с 2 сторон)</span><b>от 1 000 ₽</b></div>
         </div>
+        <p style="margin-top:12px;font-size:13px;color:#fca5a5">
+  🎁 До 15 февраля — скидка 15% на генеральную уборку и уборку после ремонта.
+</p>
         <p style="margin-top:16px;font-size:13px;color:#94a3b8">Минимальная сумма заказа — 3 500 ₽</p>
       </div>
     </div>
@@ -660,6 +712,10 @@ body.nav-open{
   <div class="wrap">
     <h2>Прозрачные цены на клининг</h2>
     <p class="sub">Цены ориентировочные. Точную стоимость менеджер подтвердит после уточнения площади и состояния помещения.</p>
+    <div class="promo-banner">
+  <span class="promo-ico">🎁</span>
+  <span><b>Новогодняя акция:</b> скидка <b>15%</b> на «Генеральную уборку» и «Уборку после ремонта» до <b>15 февраля</b>. Скидка суммируется с комплексными услугами — уточните у менеджера.</span>
+</div>
 
     <div class="price-grid prices-3">
       <div class="price-card">
@@ -673,6 +729,7 @@ body.nav-open{
 
       <div class="price-card pop">
         <span class="pop-tag">ПОПУЛЯРНО</span>
+        <span class="discount-badge">-15% до 15.02</span>
         <h3>Генеральная уборка</h3>
         <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Глубокая уборка квартиры или дома.</p>
         <div class="price-row"><span>1-комн. (25–30 м²)</span><b>от 6 000 ₽</b></div>
@@ -683,6 +740,7 @@ body.nav-open{
 
       <div class="price-card">
         <h3>Уборка после ремонта</h3>
+        <span class="discount-badge">-15% до 15.02</span>
         <p style="font-size:14px;color:var(--muted);margin:6px 0 14px">Удаление строительной пыли и следов ремонта.</p>
         <div class="price-row"><span>1-комн. (35 м², без мебели)</span><b>от 7 000 ₽</b></div>
         <div class="price-row"><span>2-комн. (50 м², без мебели)</span><b>от 10 000 ₽</b></div>
@@ -750,16 +808,28 @@ body.nav-open{
     <div class="wrap">
       <h2>Как мы работаем</h2>
       <p class="sub">Три простых шага от заявки до результата.</p>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Оставляете заявку</h3><p>Через форму на сайте, в Telegram, MAX или по телефону.</p></div>
-        <div class="step"><div class="num">2</div><h3>Уточняем детали</h3><p>Менеджер перезвонит в течение 5–15 минут и озвучит цену.</p></div>
-       <div class="step">
-  <div class="num">3</div>
-  <h3>Приезжаем на уборку в обозначенный день</h3>
-  <p>Приезжаем в назначенное время со своим профессиональным оборудованием и химией. Выполняем уборку по согласованному объёму работ. Если вы находитесь в другом городе или не можете присутствовать лично — предоставляем подробный фотоотчёт «до и после». Оплата производится после приёмки результата: наличными или переводом.</p>
+     <div class="steps">
+  <div class="step">
+    <div class="num">1</div>
+    <h3>Оставляете заявку</h3>
+    <p>Через форму на сайте, в Telegram, MAX или по телефону.</p>
+  </div>
+  <div class="step">
+    <div class="num">2</div>
+    <h3>Уточняем детали</h3>
+    <p>Менеджер перезвонит в течение 5–15 минут и озвучит цену.</p>
+  </div>
+  <div class="step">
+    <div class="num">3</div>
+    <h3>Приезжаем на уборку в обозначенный день</h3>
+    <p>Приезжаем в назначенное время со своим профессиональным оборудованием и химией. Выполняем уборку по согласованному объёму работ. Если вы находитесь в другом городе или не можете присутствовать лично — предоставляем подробный фотоотчёт «до и после».</p>
+  </div>
+  <div class="step">
+    <div class="num">4</div>
+    <h3>Оплата после приёмки</h3>
+    <p>Оплата производится после приёмки результата: наличными или переводом. Предоплата не требуется, стоимость фиксируем заранее.</p>
+  </div>
 </div>
-      </div>
-    </div>
   </section>
 
 <section id="works">
@@ -823,6 +893,10 @@ body.nav-open{
       <h2>Частые вопросы</h2>
       <p class="sub">Коротко о стоимости, сроках и оплате.</p>
       <details class="faq" open><summary>Сколько стоит уборка?</summary><p>Поддерживающая уборка 1-комнатной квартиры — от 3 500 ₽, генеральная — от 6 000 ₽, уборка после ремонта — от 7 000 ₽. Точная цена зависит от площади и состояния помещения. Минимальная сумма заказа — 3 500 ₽.</p></details>
+     <details class="faq">
+  <summary>Есть ли скидки или акции?</summary>
+  <p>Да! До 15 февраля действует скидка 15% на «Генеральную уборку» и «Уборку после ремонта». Скидка суммируется с комплексными услугами (например, уборка + мойка окон) — точную сумму менеджер рассчитает индивидуально.</p>
+</details>
       <details class="faq"><summary>Что входит в генеральную уборку?</summary><p>Обеспыливание всех поверхностей на всю высоту, промывка батарей, подоконников, дверей, плинтусов, розеток, фасады кухонного гарнитура от свежих жировых отложений. Тщательная мойка полов. Уборка санузла: ванна, санузел (стена вокруг унитаза), раковина, краны. Дополнительно — кухонный гарнитур снаружи, внутри шкафов, холодильник, духовка, микроволновка, вытяжка, стены в ванной комнате.</p></details>
       <details class="faq"><summary>Как быстро вы отвечаете?</summary><p>Оценка стоимости и ответ менеджера — в течение 5–15 минут в рабочее время. Возможен срочный выезд в день обращения. Работаем ежедневно с 08:00 до 22:00.</p></details>
       <details class="faq"><summary>Нужно ли покупать химию и инвентарь?</summary><p>Нет, сотрудники приезжают со своей химией и инвентарём. Дополнительно оплачивается только доставка строительного пылесоса, стремянки, парогенератора.</p></details>
