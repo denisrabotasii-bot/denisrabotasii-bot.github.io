@@ -158,14 +158,18 @@
   gap:20px;
   justify-items:stretch;
 }
-/* Две нижние карточки центрируем: каждая занимает по 2 колонки,
-   но сами карточки внутри — обычной ширины */
+.why{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.why .ico{font-size:26px;margin-bottom:12px}
+.why h3{font-size:17px;margin-bottom:8px}
+.why p{font-size:14px;color:var(--muted)}
+
+/* Две нижние карточки по центру верхних 4 */
 .why-grid .why:nth-child(5){
   grid-column: 1 / span 2;
   justify-self: end;
   width: 100%;
-  max-width: calc(50% - 10px);   /* чтобы не растягивалась на 2 колонки */
-  margin-right: 10px;            /* половинка gap */
+  max-width: calc(50% - 10px);
+  margin-right: 10px;
 }
 .why-grid .why:nth-child(6){
   grid-column: 3 / span 2;
