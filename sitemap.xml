@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://klining-barnaul.ru/</loc>
+    <url><loc>https://klining-barnaul.ru/generalnaya-uborka/</loc><priority>0.8</priority></url>
+<url><loc>https://klining-barnaul.ru/uborka-posle-remonta/</loc><priority>0.8</priority></url>
+<url><loc>https://klining-barnaul.ru/himchistka-mebeli/</loc><priority>0.8</priority></url>
+<url><loc>https://klining-barnaul.ru/moyka-okon/</loc><priority>0.8</priority></url>
     <priority>1.0</priority>
   </url>
 </urlset>
