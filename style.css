@@ -1,5 +1,4 @@
-<style>
-  :root{
+ :root{
     --blue:#0ea5e9;
     --blue-dark:#0369a1;
     --teal:#14b8a6;
@@ -547,4 +546,3 @@
   .grout-showcase{grid-template-columns:1fr}
   .grout-video video{height:200px}
 }
-</style>
